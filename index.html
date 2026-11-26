@@ -22,10 +22,7 @@
       <nav class="mainNav">
         <ul>
           <li v-for="(p, key) in pages" :key="key"><a :href="'#' + key" :class="{ active: page === key }">{{ p.label }}</a></li>
-          <li class="navSoon"><span>Team Creator</span></li>
-          <li class="navSoon"><span>XP Planner</span></li>
           <li class="navSoon"><span>Stat Ranking</span></li>
-          <li class="navSoon"><span>Settings</span></li>
         </ul>
       </nav>
     </header>
@@ -133,7 +130,13 @@
         <div v-for="skill in selectedUnit.skills" :key="skill.id" class="skillEntry">
           <img :src="'img/skills/'+skill.id+'.png'" :alt="skill.id" class="skillImg" />
           <div class="skillText">
-            <p class="skillName">{{ skill.name }} {{ skill.isPassive ? "[Passive]" : "" }}</p>
+            <div class="skillNameRow">
+              <p class="skillName">{{ skill.name }} {{ skill.isPassive ? "[Passive]" : "" }}</p>
+              <button class="btn descToggle" @click="toggleDescription(skill.id)"><span :class="{ hiddenView: !shownDescriptions.has(skill.id) }">⇄ Effects</span><span :class="{ hiddenView: shownDescriptions.has(skill.id) }">⇄ Description</span></button>
+            </div>
+            <!-- Both views share one grid cell; the inactive one is invisible but keeps its height -->
+            <div class="skillBody">
+            <div :class="{ hiddenView: shownDescriptions.has(skill.id) }">
             <p>Cooldown: {{ skill.cooldown }} || Number of hits: {{ skill.numAttacks }} {{ skill.statScaling.length > 0 && skill.statScaling[0] !== "" ? ("|| Scales with: "+ skill.statScaling.join(", ")):"" }}</p>
             <p>
               <template v-for="(level, index) in skill.skillLevels" :key="index">
@@ -152,13 +155,21 @@
               {{skillEffect.val3 === 0 ? "" : skillEffect.effect === "Damage" || skillEffect.effect === "Performs an attack" ? " || "+skill.statScaling[0]+" scaling: "+String(Math.round(skillEffect.val3*10)/10)+"%" : " || Effect strength: "+skillEffect.val3}}
             </p>
             <p v-if="skill.specialCondition != -1">Warning: Skill uses special condition ({{skill.specialCondition}}). Info probably wrong!</p>
+            </div>
+            <p class="skillDesc" :class="{ hiddenView: !shownDescriptions.has(skill.id) }">{{ skill.desc }}</p>
+            </div>
           </div>
         </div>
         <div v-for="weap in selectedUnit.weapons" :key="weap.id" class="skillEntry weaponEntry">
           <img :src="'img/weapons/Weapon_' + weap.id + '_l.png'" :alt="weap.id" class="weapImg" />
           <img :src="'img/skills/'+weap.skillId+'.png'" :alt="weap.skillId" class="skillImg" />
           <div class="skillText">
-            <p class="skillName">{{ weap.skill.name }} {{ weap.skill.isPassive ? "[Passive]" : "" }}</p>
+            <div class="skillNameRow">
+              <p class="skillName">{{ weap.skill.name }} {{ weap.skill.isPassive ? "[Passive]" : "" }}</p>
+              <button class="btn descToggle" @click="toggleDescription(weap.skillId)"><span :class="{ hiddenView: !shownDescriptions.has(weap.skillId) }">⇄ Effects</span><span :class="{ hiddenView: shownDescriptions.has(weap.skillId) }">⇄ Description</span></button>
+            </div>
+            <div class="skillBody">
+            <div :class="{ hiddenView: shownDescriptions.has(weap.skillId) }">
             <p>Cooldown: {{ weap.skill.cooldown }} || Number of hits: {{ weap.skill.numAttacks }} {{ weap.skill.statScaling.length > 0 && weap.skill.statScaling[0] !== "" ? ("|| Scales with: "+ weap.skill.statScaling.join(", ")):"" }}</p>
             <p>
               <template v-for="(level, index) in weap.skill.skillLevels" :key="index">
@@ -176,8 +187,61 @@
               {{skillEffect.val2 === 0 ? "" : skillEffect.effect === "Damage" || skillEffect.effect === "Performs an attack" ? (weap.skill.statScaling.length == 1 ? "" : " || "+weap.skill.statScaling[1]+" scaling: "+String(Math.round(skillEffect.val2*10)/10))+"%" : " || Effect duration: "+skillEffect.val2}}
               {{skillEffect.val3 === 0 ? "" : skillEffect.effect === "Damage" || skillEffect.effect === "Performs an attack" ? " || "+weap.skill.statScaling[0]+" scaling: "+String(Math.round(skillEffect.val3*10)/10)+"%" : " || Effect strength: "+skillEffect.val3}}
             </p>
+            </div>
+            <p class="skillDesc" :class="{ hiddenView: !shownDescriptions.has(weap.skillId) }">{{ weap.skill.desc }}</p>
+            </div>
           </div>
         </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="team-builder-tpl">
+    <div id="TeamBuilder">
+      <div class="teamSlots">
+        <div v-for="unitNumber in 4" :key="unitNumber" class="teamSlot">
+          <div class="teamPortrait">
+            <img src="img/portraits/fallback.png" :alt="'Unit ' + unitNumber + ' portrait'" class="teamPortraitImg" />
+          </div>
+          <div class="coreGrid">
+            <div v-for="coreType in ['power', 'health', 'shield']" :key="coreType" class="coreRow">
+              <ul class="coreStats coreStatsAlpha">
+                <li v-for="stat in 4" :key="stat"><span class="coreStatPips">++++</span><span>stat{{stat}}</span></li>
+              </ul>
+              <div class="coreSlot">
+                <img :src="'img/cores/alpha_' + coreType + '.png'" :alt="'Alpha ' + coreType" class="coreImg" />
+                <div class="coreSubSlot"></div>
+              </div>
+              <div class="coreSlot">
+                <img :src="'img/cores/beta_' + coreType + '.png'" :alt="'Beta ' + coreType" class="coreImg" />
+                <div class="coreSubSlot"></div>
+              </div>
+              <ul class="coreStats">
+                <li v-for="stat in 4" :key="stat"><span>stat{{stat}}</span><span class="coreStatPips">++++</span></li>
+              </ul>
+            </div>
+            <!-- Modules -->
+            <div class="coreRow">
+              <ul class="coreStats coreStatsAlpha">
+                <li v-for="stat in 4" :key="stat"><span class="coreStatPips">++++</span><span>stat{{stat}}</span></li>
+              </ul>
+              <div class="coreSlot">
+                <img src="img/cores/alpha_module.png" alt="Alpha module" class="coreImg" />
+              </div>
+              <div class="coreSlot">
+                <img src="img/cores/beta_module.png" alt="Beta module" class="coreImg" />
+              </div>
+              <ul class="coreStats">
+                <li v-for="stat in 4" :key="stat"><span>stat{{stat}}</span><span class="coreStatPips">++++</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teamActions">
+        <button class="btn">Import Team</button>
+        <button class="btn">Export Team</button>
+        <button class="btn">Save Team as Image</button>
       </div>
     </div>
   </template>
@@ -323,8 +387,8 @@
       "eBOTiming_OnActionLast": "After any own action",
       "eBOTiming_OnAttack": "On attack",
       "eBOTiming_OnAttackCalc": "On attack calculation",
-      "eBOTiming_OnBuff": "",
-      "eBOTiming_OnDeBuff": "",
+      "eBOTiming_OnBuff": "Upon receiving a buff",
+      "eBOTiming_OnDeBuff": "Upon receiving a debuff",
       "eBOTiming_OnDie": "On death by attack",
       "eBOTiming_OnEvade": "",
       "eBOTiming_OnHit": "On received hit",
@@ -628,6 +692,7 @@
       "eBOCond_HasBuff/Shield": "Has shield buff",
       "eBOCond_HasBuff/SpdUp": "Has speed buff",
       "eBOCond_HasBuff/Stealth": "Has stealth buff",
+      "eBOCond_HasBuff/Stealth&&eBOCond_IsSkill/3": "Has stealth buff and uses 3rd skill",
       "eBOCond_HasBuffMoreCnt/1": "Has 1 or more buffs",
       "eBOCond_HasBuffMoreCnt/2": "Has 2 or more buffs",
       "eBOCond_HasBuffMoreCnt/3": "Has 3 or more buffs",
@@ -646,6 +711,7 @@
       "eBOCond_HasNotBuff/AtkUp": "Does not have attack buff",
       "eBOCond_HasNotBuff/CriRateUp": "Does not have critical rate buff",
       "eBOCond_HasNotBuff/Stealth": "Does not have stealth buff",
+      "eBOCond_HasNotBuff/Stealth&&eBOCond_IsSkill/1": "Does not have stealth buff ans uses 1st skill",
       "eBOCond_HasNotDeBuff": "",
       "eBOCond_HasNotDeBuff/All": "Has no debuffs",
       "eBOCond_HasNotDeBuff/Dispositionboss": "",
@@ -1267,6 +1333,11 @@
         const sortingIsAZ = ref(false)
         const showUnreleased = ref(false)
         const searchQuery = ref("")
+        // Skill ids currently showing their description instead of their effects
+        const shownDescriptions = reactive(new Set())
+        function toggleDescription(skillId) {
+          shownDescriptions.has(skillId) ? shownDescriptions.delete(skillId) : shownDescriptions.add(skillId);
+        }
         const searchIndex = new Map()
         const simpleFilterStates = ref({
           powerFilter:true,
@@ -1488,8 +1559,14 @@
           toggleDisplayOrder()
         })
 
-        return { sortingIsAZ, showUnreleased, toggleUnreleased, searchQuery, onSearchInput, simpleFilterStates, toggleSimpleFilter, toggleDisplayOrder, typeLookup, roleLookup, traitLookup, rarityLookup,  SKILL_LOOKUP, selectedUnit, displayedUnits, loadingStatus, unitCache, handleImgError, selectNewUnit, exportUnitCache }
+        return { sortingIsAZ, showUnreleased, toggleUnreleased, searchQuery, onSearchInput, shownDescriptions, toggleDescription,simpleFilterStates, toggleSimpleFilter, toggleDisplayOrder, typeLookup, roleLookup, traitLookup, rarityLookup,  SKILL_LOOKUP, selectedUnit, displayedUnits, loadingStatus, unitCache, handleImgError, selectNewUnit, exportUnitCache }
       }
+    }
+
+    // ==== Page: Team Builder ====
+    // Layout only for now; no state or behaviour yet
+    const TeamBuilder = {
+      template: '#team-builder-tpl'
     }
 
     // ==== Root app: navigation ====
@@ -1497,7 +1574,8 @@
       setup() {
         // Add a page: define its component above, add a <template> block, add one entry here
         const pages = {
-          codex: { label: 'Unit Codex', component: UnitCodex }
+          codex: { label: 'Unit Codex', component: UnitCodex },
+          teambuilder: { label: 'Team Builder', component: TeamBuilder }
         }
 
         // Page key from the URL hash (#codex); unknown or empty hash falls back to the codex

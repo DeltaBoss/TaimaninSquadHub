@@ -90,7 +90,7 @@ button, input { font: inherit; color: inherit; }
 /* ---------- Page ---------- */
 
 .pageContent {
-  max-width: 1400px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
 }
@@ -361,10 +361,24 @@ button, input { font: inherit; color: inherit; }
 .skillImg { width: 80px; height: 80px; flex: none; }
 .weapImg  { width: 40px; height: 80px; flex: none; object-fit: contain; }
 
-.skillText { min-width: 0; }
+.skillText { flex: 1 1 auto; min-width: 0; }  /* fill the entry so the toggle sits at its right edge */
 .skillText p { margin: 0 0 0.35rem; }
 
 .skillName { font-size: 1.1rem; font-weight: 700; }
+
+/* Skill name on the left, description/effects toggle pushed to the right */
+.skillNameRow { display: flex; align-items: center; gap: 0.75rem; }
+/* Both labels stacked in one cell, so the button is always as wide as "Description" */
+.descToggle { display: grid; margin-left: auto; flex-shrink: 0; white-space: nowrap; }
+.descToggle > span { grid-area: 1 / 1; }
+
+/* Raw description keeps its own line breaks */
+.skillDesc { white-space: pre-line; }
+
+/* Effects and description stacked in one cell: the entry is always as tall as the taller view */
+.skillBody { display: grid; }
+.skillBody > * { grid-area: 1 / 1; min-width: 0; }
+.hiddenView { visibility: hidden; }
 
 .skillText .effectsLabel { margin-top: 0.6rem; font-weight: 600; }
 
@@ -373,6 +387,68 @@ button, input { font: inherit; color: inherit; }
   border-left: 2px solid var(--rule);
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+/* ---------- Team Builder ---------- */
+
+#TeamBuilder { display: grid; gap: 1rem; }
+
+/* Import / export / image buttons below the slots */
+.teamActions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.teamSlots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 0.3rem;
+}
+
+.teamSlot {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.teamPortrait { aspect-ratio: 1; overflow: hidden; background: var(--paper); border-radius: 4px; }
+.teamPortraitImg { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.coreGrid { display: grid; gap: 0.5rem; }
+
+/* alpha stats | alpha core | beta core | beta stats */
+.coreRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.coreStats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.coreStats li { display: flex; gap: 0.4rem; white-space: nowrap; }
+.coreStatsAlpha li { justify-content: flex-end; }
+.coreStatPips { color: var(--muted); }
+
+/* Core image with its sub-core slot pinned to the bottom-left corner */
+.coreSlot { position: relative; width: 80px; height: 80px; }
+.coreImg { display: block; width: 100%; height: 100%; }
+.coreSubSlot {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  height: 40%;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
 }
 
 /* ---------- Footer ---------- */

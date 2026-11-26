@@ -158,7 +158,7 @@
     "TriggerKeyword": "CutSkill",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_101]> [&Tbl_UnitSkill_Name_103]",
-    "DisplayDesc": "Moves as fast as light and instantly attacks the enemy [A:113] time(s).\nTarget hit is inflicted with [&Color_Cyan]([V3:11302]%)[-] [&SpdDown] at a [&Color_Cyan][R:11302]%[-] chance and has their [&Common_Word_Skill_TurnGauge] reduced by [&Color_Cyan]([V3:11303]%)[-] at a [&Color_Cyan][R:11303]%[-] chance on [&Common_Word_Skill_ActionLast]."
+    "DisplayDesc": "Moves as fast as light and instantly attacks the enemy [A:113] time(s).\nTarget hit is inflicted with [&Color_Cyan]([V3:11302]%)[-] [&SpdDown] at a [&Color_Cyan][R:11302]%[-] chance and has their [&Common_Word_Skill_TurnGauge] reduced by [&Color_Cyan]([V3:11303]%)[-] at a [&Color_Cyan][R:11303]%[-] chance on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:11302] turn(s)"
   },
   {
     "ID": 200,
@@ -4988,7 +4988,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_3402]> [&Tbl_UnitSkill_Name_3402]",
-    "DisplayDesc": "Attacks the enemy [A:3412] times with a dagger and then a laser from the left hand.\nInflicts [&Color_Cyan]([V3:341201]%)[-] [&DefDown] [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ValueTurn]: [V2:341201] turn(s)\nGains [&Color_Cyan]([V3:341203]%)[-] [&DmgReflect] [&Common_Word_Skill_ActionAfter]. \n[&Common_Word_Skill_ValueTurn]: [V2:341203] turn(s)"
+    "DisplayDesc": "Attacks the enemy with a dagger, then fires a laser from the left hand to strike a total of [A:3412] time(s).\nInflicts [&Color_Cyan]([V3:341201]%)[-] [&DefDown] at a [&Color_Cyan][R:341201]%[-] chance [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ValueTurn]: [V2:341201] turn(s)\nGains [&Color_Cyan]([V3:341203]%)[-] [&DmgReflect] [&Common_Word_Skill_ActionAfter].\n[&Common_Word_Skill_ValueTurn]: [V2:341203] turn(s)"
   },
   {
     "ID": 3414,
@@ -7863,7 +7863,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_5301]> [&Tbl_UnitSkill_Name_5302]",
-    "DisplayDesc": "Draws two swords from the back and stabs the enemy 7 times.\nTarget hit is inflicted with [&Restraint] at a [&Color_Cyan][R:531202]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:531202] turn(s)\nWhen enemy is defeated, inflicts [&Common_Word_Skill_EnemyAll] with [&Color_Cyan]([V3:531203]%)[-] [&Burn] at a [&Color_Cyan][R:531203]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:531203] turn(s)"
+    "DisplayDesc": "Draws two swords from the back and stabs the enemy 7 times.\nTarget hit is inflicted with [&Restraint] at a [&Color_Cyan][R:531202]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:531202] turn(s)\nWhen the enemy is defeated, inflicts [&Color_Cyan]([V3:531203]%)[-] [&Burn] on [&Common_Word_Skill_EnemyAll] at a [&Color_Cyan][R:531203]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:531203] turn(s)"
   },
   {
     "ID": 5313,
@@ -13452,7 +13452,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Fly Shot[-]",
-    "DisplayDesc": "[In preparation]"
+    "DisplayDesc": "Fires shots at [&Common_Word_Skill_EnemyAll] to attack [A:9901] time(s)."
   },
   {
     "ID": 9902,
@@ -13475,7 +13475,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Barrage Shot[-]",
-    "DisplayDesc": "[In preparation]"
+    "DisplayDesc": "Scatters drone rounds to attack [&Common_Word_Skill_EnemyAll] [A:9902] time(s).\nTargets hit are inflicted with [&Color_Cyan]([V3:990202]%)[-] [&Poison] at a [&Color_Cyan][R:990202]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:990202] turn(s)"
   },
   {
     "ID": 9903,
@@ -13498,7 +13498,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Satellite Burst[-]",
-    "DisplayDesc": "[In preparation]"
+    "DisplayDesc": "Launches multiple drones into the air and fires indiscriminately toward the enemy side to attack [A:9903] time(s).\n[&Common_Word_Skill_Damage] increases by [&Color_Cyan][V3:990302]%[-] for each [&Poison] inflicted on the enemy.\nStacks up to 5 time(s)."
   },
   {
     "ID": 9904,
@@ -13521,7 +13521,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Silver Yaksha[-]",
-    "DisplayDesc": ""
+    "DisplayDesc": "After defeating an enemy with the character's attack, if the enemies have 3 or more [&Poison] in total, additionally uses [&Tbl_UnitSkill_Name_9901].\nWhen [&Poison] is inflicted on an enemy, additionally increases the duration of the [&Poison] by [V2:990401] turn(s).\n[&Common_Word_Skill_CooltimeIgnore]"
   },
   {
     "ID": 9913,
@@ -13544,7 +13544,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_9901]> [&Tbl_UnitSkill_Name_9903]",
-    "DisplayDesc": ""
+    "DisplayDesc": "Launches multiple drones into the air and fires indiscriminately toward the enemy side to attack [A:9913] time(s).\nPerforms a [&Color_Cyan]([V3:991302]%)[-] [&Poison] [&Common_Word_Skill_DotBuffBurst] attack.\nRemoves the [&Poison] the target has [&Common_Word_Skill_ActionAfter]."
   },
   {
     "ID": 9914,
@@ -13567,7 +13567,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_9902]> [&Tbl_UnitSkill_Name_9904]",
-    "DisplayDesc": ""
+    "DisplayDesc": "After defeating an enemy with the character's attack, if the enemies have 3 or more [&Poison] in total, reduces the [&Tbl_UnitSkill_Name_9903]'s [&Common_Word_Skill_CoolTime] time by [V2:991401] turn(s).\nWhen [&Poison] is inflicted on an enemy, additionally increases the duration of the [&Poison] by [V2:990401] turn(s).\n[&Common_Word_Skill_CooltimeIgnore]"
   },
   {
     "ID": 10001,
@@ -21318,7 +21318,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Playful Dead[-]",
-    "DisplayDesc": "Concentrates and grants [&Common_Word_Skill_AllyAll] a [&Color_Cyan]([V3:2130301]%)[-] [&AtkUp].\nIf the character is the only one remaining, resurrects 1 [&Common_Word_Skill_Random] defeated ally at [&Color_Cyan][V3:2130302]%[-] [&HP]."
+    "DisplayDesc": "Concentrates and grants [&Common_Word_Skill_AllyAll] a [&Color_Cyan]([V3:2130301]%)[-] [&AtkUp].\n[&Common_Word_Skill_ValueTurn]: [V2:2130301] turn(s)\nIf the character is the only one remaining, resurrects 1 [&Common_Word_Skill_Random] defeated ally at [&Color_Cyan][V3:2130302]%[-] [&HP]."
   },
   {
     "ID": 21401,
@@ -24676,7 +24676,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]May Bride[-]",
-    "DisplayDesc": "Asagi offers the bouquet with a radiant smile to grant [&Color_Cyan]([V3:2530301]%)[-] [&CriRateUp] to [&Common_Word_Skill_AllyAll].\n[&Common_Word_Skill_ValueTurn]: [V2:2530301] turn(s)\n[&Resurrection]s fallen allies at [&Color_Cyan][V3:2530302]%[-] of their Max. [&HP]."
+    "DisplayDesc": "Asagi offers the bouquet with a radiant smile to grant [&Color_Cyan]([V3:2530301]%)[-] [&CriRateUp] to [&Common_Word_Skill_AllyAll].\n[&Common_Word_Skill_ValueTurn]: [V2:2530301] turn(s)\n[&Resurrection]s fallen allies with [&Color_Cyan][V3:2530302]%[-] of their Max. [&HP]."
   },
   {
     "ID": 25304,
@@ -26078,8 +26078,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Sacred Lotus[-]",
+    "DisplayDesc": "Approaches the enemy and attacks the target [A:26201] time(s).\nInflicts [&Color_Cyan]([V3:2620102]%)[-] [&AccDown] at a [&Color_Cyan][R:2620102]%[-] chance on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:2620102] turn(s)"
   },
   {
     "ID": 26202,
@@ -26101,8 +26101,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Holy Bloom Barrage[-]",
+    "DisplayDesc": "Lifts the enemy into the air and stabs the target midair [A:26202] time(s).\nInflicts [&Color_Cyan]([V3:2620202]%)[-] [&DefDown] at a [&Color_Cyan][R:2620202]%[-] chance upon landing a hit.\n[&Common_Word_Skill_ValueTurn]: [V2:2620203] turn(s)\nIf the target is already afflicted with [&DefDown], the [&DefDown] effect increases by [&Color_Cyan]5%[-] at a [&Color_Cyan][R:2620203]%[-] chance on every attack."
   },
   {
     "ID": 26203,
@@ -26124,8 +26124,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Christmas Prayer[-]",
+    "DisplayDesc": "Drops holy light upon the heads of [&Common_Word_Skill_AllyAll] and grants [&Color_Cyan]([V3:2620304]%)[-] [&Strengthen].\n[&Common_Word_Skill_ActionBefore], buff effect increases by [&Color_Cyan][V3:2620302]%[-] for every defeated ally (up to 2 allies).\n[&Common_Word_Skill_ValueTurn]: [V2:2620302] turn(s)"
   },
   {
     "ID": 26204,
@@ -26147,8 +26147,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Holy Night Hood[-]",
+    "DisplayDesc": "When hit, the following effects are inflicted on the attacker if the character has [&Strengthen].\nIf the attacker is [&Class_ATK], inflicts [&Confuse] at a [&Color_Cyan][R:2620401]%[-] chance.\nIf the attacker is not [&Class_ATK], inflicts [&Confuse] at a [&Color_Cyan][R:2620402]%[-] chance."
   },
   {
     "ID": 26211,
@@ -26170,8 +26170,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_26201]> [&Tbl_UnitSkill_Name_26201]",
+    "DisplayDesc": "Approaches the enemy and attacks the target [A:26211] time(s).\nInflicts [&Color_Cyan]([V3:2621102]%)[-] [&AccDown] at a [&Color_Cyan][R:2621102]%[-] chance on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:2621102] turn(s)\nIf the target has [&DeBuff], the [&Common_Word_Skill_TurnGauge] reduces by [&Color_Cyan]([V3:2621103]%)[-] at a [&Color_Cyan][R:2621103]%[-] chance on the [&Common_Word_Skill_ActionLast]."
   },
   {
     "ID": 26212,
@@ -26193,8 +26193,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_26212",
-    "DisplayDesc": ""
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_26202]> [&Tbl_UnitSkill_Name_26202]",
+    "DisplayDesc": "Lifts the enemy into the air and stabs the target midair [A:26212] time(s).\nReduces the [&Common_Word_Skill_TurnGauge] by [&Color_Cyan]([V3:2621202]%)[-] at a [&Color_Cyan][R:2621202]%[-] chance upon landing a hit.\nIf the target is not afflicted with [&Confuse], inflicts [&Color_Cyan]([V3:2621203]%)[-] [&EvdDown] at a [&Color_Cyan][R:2621203]%[-] chance on the [&Common_Word_Skill_ActionLast]."
   },
   {
     "ID": 26300,
@@ -26239,8 +26239,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Tree Throw[-]",
+    "DisplayDesc": "Spins around widely and throws kunai at the enemy.\nIf the target has less than 5 [&DeBuff]s, increases the duration of [V3:2630102] [&Common_Word_Skill_Random] [&DeBuff](s) by [V2:2630102] turn(s) on the [&Common_Word_Skill_ActionLast].\nIf the target has 3 or more [&Buff]s, the duration of 1 [&Common_Word_Skill_Random] [&Buff] reduces by [V3:2630103] turn(s) on the [&Common_Word_Skill_ActionLast]."
   },
   {
     "ID": 26302,
@@ -26262,8 +26262,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Rudolf Crush[-]",
+    "DisplayDesc": "Summons a shadow deer and sends it toward the enemy.\nRemoves [V3:2630203] [&Common_Word_Skill_Random] [&Buff](s) from the target hit.\nInflicts the enemy with the highest ATK with [&Color_Cyan]([V3:2630202]%)[-] [&EvdDown] at a [&Color_Cyan][R:2630202]%[-] chance. \n[&Common_Word_Skill_ValueTurn]: [V2:2630202] turn(s)"
   },
   {
     "ID": 26303,
@@ -26285,8 +26285,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Surprise Gift![-]",
+    "DisplayDesc": "Places explosives under the enemy's feet using Shadow Art.\nRemoves all [&Buff]s from the target hit.\nInflicts [&ActiveSkillBlock] on the target.\n[&Common_Word_Skill_ValueTurn]: [V2:2630303] turn(s)"
   },
   {
     "ID": 26304,
@@ -26308,8 +26308,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Cheeky Santa[-]",
+    "DisplayDesc": "When an enemy inflicts [&DeBuff] on Sakura, inflicts 1 [&Common_Word_Skill_Random] [&DeBuff] the character has to 2 [&Common_Word_Skill_Random] enemies."
   },
   {
     "ID": 26312,
@@ -26331,8 +26331,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_26301]> [&Tbl_UnitSkill_Name_26302]",
+    "DisplayDesc": "Summons a shadow deer and sends it toward the enemy.\nRemoves [V3:2631203] [&Common_Word_Skill_Random] [&Buff](s) from the target hit.\nInflicts the enemy with the highest ATK with [&Restraint] at a [&Color_Cyan][R:2631202]%[-] chance. \n[&Common_Word_Skill_ValueTurn]: [V2:2630202] turn(s)"
   },
   {
     "ID": 26314,
@@ -26354,8 +26354,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_26302]> [&Tbl_UnitSkill_Name_26304]",
+    "DisplayDesc": "On [&Common_Word_Skill_RoundStart], inflicts [&Color_Cyan]([V3:2631401]%)[-] [&EvdDown] on an enemy with the highest SPD at a [&Color_Cyan][R:2631401]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:2631401] turn(s)\nFills the [&Common_Word_Skill_TurnGauge]s of the character and the ally with the lowest HP by [&Color_Cyan]([V3:2631402]%)[-] [&Common_Word_Skill_ActionAfter]."
   },
   {
     "ID": 26400,
@@ -26400,8 +26400,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Sacred Tree Flash[-]",
+    "DisplayDesc": "Swings a gigantic weapon fiercely at the enemy.\n[&Common_Word_Skill_ATKCOSTHP]\n[&Common_Word_Skill_DMGDEF]"
   },
   {
     "ID": 26402,
@@ -26423,8 +26423,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Sacred Tree Combo[-]",
+    "DisplayDesc": "Strikes down the enemy with the weapon [A:26402] time(s).\nGrants [&Color_Cyan]([V3:2640202]%)[-] [&DefUp] to the character on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:2640202] turn(s)\nIf the character's [&HP] is less than [&Color_Cyan]30%[-], the duration of [V3:2640203] [&Common_Word_Skill_Random] [&Buff](s) the character has increases by [V2:2640203] turn(s) at a [&Color_Cyan][R:2640203]%[-] chance on the [&Common_Word_Skill_ActionLast]."
   },
   {
     "ID": 26403,
@@ -26446,8 +26446,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Holy Night Strike[-]",
+    "DisplayDesc": "Uproots a giant tree and swings it at the enemy.\nWhen attacking, inflicts [&Stun] at a [&Color_Cyan][R:2640302]%[-] chance if the character's [&HP] is less than [&Color_Cyan]30%[-].\n[&Common_Word_Skill_ValueTurn]: [V2:2640302] turn(s)\nGains [&Color_Cyan]([V3:2640303]%)[-] [&DmgReflect] [&Common_Word_Skill_ActionAfter].\nIf the character's [&HP] is less than [&Color_Cyan]50%[-], the [&DmgReflect] effect increases by [&Color_Cyan][V3:2640304]%[-].\nIf the character's [&HP] is less than [&Color_Cyan]30%[-], the [&DmgReflect] effect increases by [&Color_Cyan][V3:2640305]%[-].\n[&Common_Word_Skill_ValueTurn]: [V2:2640304] turn(s)"
   },
   {
     "ID": 26404,
@@ -26469,8 +26469,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Undying Sacred Tree[-]",
+    "DisplayDesc": "At the end of the turn, [&Provocation]s 2 [&Common_Word_Skill_Random] enemies if the character has [&DmgReflect].\n[&Common_Word_Skill_ValueTurn]: [V2:2640401] turn(s)"
   },
   {
     "ID": 26501,
@@ -26837,7 +26837,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Blaze Slash[-]",
     "DisplayDesc": ""
   },
   {
@@ -26860,7 +26860,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Blaze Trail[-]",
     "DisplayDesc": ""
   },
   {
@@ -26883,7 +26883,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Ignite Divide[-]",
     "DisplayDesc": ""
   },
   {
@@ -26906,7 +26906,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Fire God Taimanin[-]",
     "DisplayDesc": ""
   },
   {
@@ -26952,7 +26952,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_26814",
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_26802]>[&Color_Cyan]Fire God Taimanin[-]",
     "DisplayDesc": ""
   },
   {
@@ -28839,7 +28839,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Twin Lightning[-]",
-    "DisplayDesc": "Leaps high into the air and rapidly plummets down to attack the enemy.\n[&Common_Word_Skill_ATKHP]\nInflicts [&Color_Cyan]([V3:2830301]%)[-] [&Overload] on 2 [&Common_Word_Skill_Random] enemies at a [&Color_Cyan][R:2830301]%[-] chance [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ValueTurn]: [V2:2830301] turn(s)\nIf the target is afflicted with [&Overload], reduces the target's [&Common_Word_Skill_TurnGauge] by [&Color_Cyan]([V3:2830303]%)[-] at a [&Color_Cyan][R:2830303]%[-] chance.\nIf the target has 3 or more [&DeBuff]s, increases the duration of all [&DeBuff]s by [V2:2830304] turn(s)."
+    "DisplayDesc": "Leaps high into the air and rapidly plummets down to attack the enemy.\n[&Common_Word_Skill_ATKHP]\nInflicts [&Color_Cyan]([V3:2830301]%)[-] [&Overload] on 2 [&Common_Word_Skill_Random] enemies at a [&Color_Cyan][R:2830301]%[-] chance [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ValueTurn]: [V2:2830301] turn(s)\nIf the target is afflicted with [&Overload], reduces the target's [&Common_Word_Skill_TurnGauge] by [&Color_Cyan]([V3:2830303]%)[-] at a [&Color_Cyan][R:2830303]%[-] chance.\nIf the target has 3 or more [&DeBuff]s, increases the duration of all [&DeBuff]s on the target by [V2:2830304] turn(s)."
   },
   {
     "ID": 28304,
@@ -30747,7 +30747,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "[&Color_Cyan]Blood Mark[-]",
+    "DisplayName": "[&Color_Cyan]Crimson Edge[-]",
     "DisplayDesc": "Manifests a sword of blood under the enemy to attack.\nIf the character's [&HP] is more than [&Color_Cyan]50%[-] when using the skill, inflicts [&Color_Cyan]([V3:3020102]%)[-] [&Bleeding] at a [&Color_Cyan][R:3020102]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:3020102] turn(s)\nIf the character's [&HP] is less than [&Color_Cyan]50%[-] when using the skill, inflicts [&Color_Cyan]([V3:3020103]%)[-] [&Bleeding].\n[&Common_Word_Skill_ValueTurn]: [V2:3020103] turn(s)"
   },
   {
@@ -31460,7 +31460,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Chain Skill: Heaven Flipping[-]",
     "DisplayDesc": "Yuno and Akina alternately attack a single enemy a total of [A:100026] time(s).\nIf the skill user has [&DefUp], inflicts [&Color_Cyan]([V3:10002602]%)[-] [&AtkDown] at a [&Color_Cyan][R:10002602]%[-] chance on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:10002602] turn(s)\nIf the target is a [&Color_GreenYellow]boss[-], inflicts [&Color_Cyan]([V3:10002603]%)[-] [&Weaken] on the [&Common_Word_Skill_ActionLast]. \n[&Common_Word_Skill_ValueTurn]: [V2:10002603] turn(s)\nReduces the [&Common_Word_Skill_TurnGauge] by [&Color_Cyan]([V3:10002604]%)[-] at a [&Color_Cyan][R:10002604]%[-] chance on the [&Common_Word_Skill_ActionLast]. \n[&Common_Word_Skill_ValueTurn]: [V2:10002604] turn(s)\nGrants [&Color_Cyan]([V3:10002605]%)[-] [&Strengthen] to [&Common_Word_Skill_AllyAll] [&Common_Word_Skill_ActionAfter].\n[&Common_Word_Skill_ValueTurn]: [V2:10002605] turn(s)"
   },
   {
@@ -33370,7 +33370,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Challenge of the Cursed Tree[-]",
-    "DisplayDesc": "When attacked with 3 or more [&DeBuff]s, removes [&Restraint] inflicted by the target, and reduces the duration of [&Absorb] by [V2:100130401] turn(s).\nWhen attacked by an enemy with no [&Absorb] [&DeBuff], fills the [&Common_Word_Skill_TurnGauge] by [&Color_Cyan]([V3:100130402]%)[-] at a [&Color_Cyan][R:100130402]%[-] chance."
+    "DisplayDesc": "When hit, if the character already has 3 or more [&DeBuff]s, reduces the duration of the attacker's [&Absorb] by [V2:100130401] turn(s).\nWhenever attacked by an enemy without [&Absorb] [&DeBuff], [&Common_Word_Skill_TurnGauge] fills by [&Color_Cyan]([V3:100130402]%)[-] at a [&Color_Cyan][R:100130402]%[-] chance."
   },
   {
     "ID": 1001305,
@@ -34887,8 +34887,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Spread Shot[-]",
+    "DisplayDesc": "Fires [A:1002101] round(s) at random enemies.\nInflicts [&Color_Cyan]([V3:100210109]%)[-] [&Poison] at a [&Color_Cyan][R:100210109]%[-] chance with each attack.\n[&Common_Word_Skill_ValueTurn]: [V2:100210109] turn(s)\nInflicts [&Color_Cyan]([V3:100210110]%)[-] [&Weaken] on enemies afflicted with 3 or more [&Poison]s [&Common_Word_Skill_ActionAfter].\n[&Common_Word_Skill_ValueTurn]: [V2:100210110] turn(s)"
   },
   {
     "ID": 1002102,
@@ -34910,8 +34910,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Inspire[-]",
+    "DisplayDesc": "Empowers [&Common_Word_Skill_AllyAll] with toxin.\nGrants [&Color_Cyan]([V3:100210201]%)[-] [&CriRateUp] and [&Color_Cyan]([V3:100210202]%)[-] [&CriDmgUp] to [&Common_Word_Skill_AllyAll].\n[&Common_Word_Skill_ValueTurn]: [V2:100210202] turn(s)\nGrants [&Color_Cyan]([V3:100210203]%)[-] [&HealTurn] to [&Common_Word_Skill_AllyAll] except for the character.\n[&Common_Word_Skill_ValueTurn]: [V2:100210203] turn(s)"
   },
   {
     "ID": 1002103,
@@ -34933,8 +34933,8 @@
     "BOCondiCheck": "100210399",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
+    "DisplayName": "[&Color_Cyan]Harvest Legacy[-]",
+    "DisplayDesc": "When allies are defeated, the effects listed below activate.\n1 defeated: Grants [&BuffTurn_9999] [&Color_Cyan]([V3:100210301]%)[-] [&AtkUp] to the character.\n2 defeated: Grants [&Color_Cyan]([V3:100210303]%)[-] [&DefUp] to the character.\n[&Common_Word_Skill_ValueTurn]: [V2:100210303] turn(s)"
   },
   {
     "ID": 1002111,
@@ -34956,8 +34956,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_1002111",
-    "DisplayDesc": "Tbl_UnitSkill_Desc_1002111"
+    "DisplayName": "[&Color_Cyan]Enhanced Spread Shot[-]",
+    "DisplayDesc": "Fires [A:1002101] shots at random enemies.\nInflicts [&Color_Cyan]([V3:100211101]%)[-] [&PoisonDmg] on [&Common_Word_Skill_EnemyAll] at a [&Color_Cyan][R:100211101]%[-] chance [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ValueTurn]: [V2:100211101] turn(s)\nFor every attack, inflicts [&Color_Cyan]([V3:100211110]%)[-] [&Poison] at a [&Color_Cyan][R:100211110]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:100211110] turn(s)\nInflicts [&Color_Cyan]([V3:100211111]%)[-] [&Weaken] on enemies already afflicted with 3 or more [&Poison] [&Common_Word_Skill_ActionAfter].\n[&Common_Word_Skill_ValueTurn]: [V2:100211111] turn(s)"
   },
   {
     "ID": 1002112,
@@ -34979,8 +34979,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_1002112",
-    "DisplayDesc": "Tbl_UnitSkill_Desc_1002112"
+    "DisplayName": "[&Color_Cyan]Enhanced Inspire[-]",
+    "DisplayDesc": "Empowers [&Common_Word_Skill_AllyAll] with toxin.\nGrants [&Color_Cyan]([V3:100211201]%)[-] [&CriRateUp] and [&Color_Cyan]([V3:100211202]%)[-] [&CriDmgUp] to [&Common_Word_Skill_AllyAll].\n[&Common_Word_Skill_ValueTurn]: [V2:100211202] turn(s)\nGrants [&Color_Cyan]([V3:100211203]%)[-] [&HealTurn] to [&Common_Word_Skill_AllyAll].\n[&Common_Word_Skill_ValueTurn]: [V2:100211203] turn(s)\nWhen using the skill, if at least 1 ally is alive, grants [&Color_Cyan]([V3:100211204])[-] [&DmgBlockCount] to the character.\n[&Common_Word_Skill_ValueTurn]: [V2:100211204] turn(s)"
   },
   {
     "ID": 1002201,
@@ -35531,8 +35531,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": "Creates a fireball at the fingertips and fires it at the enemy.\nTarget hit is inflicted with [&Color_Cyan]([V3:100270102]%)[-] [&Burn] at a [&Color_Cyan][R:100270102]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:100270102] turn(s)\nIf the target is already afflicted with [&Burn], additionally inflicts [&Color_Cyan]([V3:100270103]%)[-] [&Burn].\n[&Common_Word_Skill_ValueTurn]: [V2:100270103] turn(s)"
+    "DisplayName": "[&Color_Cyan]Blaze Shot[-]",
+    "DisplayDesc": "Creates a fireball at the fingertips and fires it at the enemy.\nTarget hit is inflicted with [&Color_Cyan]([V3:100270102]%)[-] [&Burn] at a [&Color_Cyan][R:100270102]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:100270102] turn(s)\nIf the target is already afflicted with [&Burn], additionally inflicts [&Color_Cyan]([V3:100270103]%)[-] [&Burn] on 1 [&Common_Word_Skill_Random] enemy.\n[&Common_Word_Skill_ValueTurn]: [V2:100270103] turn(s)"
   },
   {
     "ID": 1002702,
@@ -35554,7 +35554,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Flare Wave[-]",
     "DisplayDesc": "Erupts a pillar of fire beneath [&Common_Word_Skill_EnemyAll]' feet to attack.\nInflicts [&Color_Cyan]([V3:100270201]%)[-] [&BurnDmg] to [&Common_Word_Skill_EnemyAll] at a [&Color_Cyan][R:100270201]%[-] chance [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ValueTurn]: [V2:100270201] turn(s)\nIf the target is already afflicted with [&Burn], inflicts additional [&Color_Cyan]([V3:100270203]%)[-] [&Burn] at a [&Color_Cyan][R:100270203]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:100270203] turn(s)\n\n[Lv 40 Additional Effect]\nAdditionally inflict [&Color_Cyan]([V3:100270002]%)[-] [&Burn] on the targets.\n[&Common_Word_Skill_ValueTurn]: [V2:100270002] turn(s)"
   },
   {
@@ -35577,7 +35577,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Inferno[-]",
     "DisplayDesc": "Creates a massive fireball and launches it toward [&Common_Word_Skill_EnemyAll].\nPerforms a [&Color_Cyan]([V3:100270303]%)[-] [&Burn] [&Common_Word_Skill_DotBuffBurst] attack to the targets hit.\n\n[Lv 20 Additional Effect]\nIf the target is already afflicted with [&Burn], performs [&Color_Cyan]([V3:100270001]%)[-] [&Common_Word_Skill_DefPenetrate] attack.\n\n[Lv 60 Additional Effect]\nIf the target is already afflicted with [&Burn], inflict [&BuffBlock].\n[&Common_Word_Skill_ValueTurn]: [V2:100270003] turn(s)"
   },
   {
@@ -35600,7 +35600,7 @@
     "BOCondiCheck": "100270499",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Queen's Sweep[-]",
     "DisplayDesc": "If the enemy uses [&CriRateUp] [&Buff], inflicts [&Color_Cyan]([V3:100270401]%)[-] [&AtkDown] on [&Common_Word_Skill_EnemyAll].\nThis effect ignores [&DeBuffBlock].\n[&Common_Word_Skill_ValueTurn]: [V2:100270401] turn(s)"
   },
   {
@@ -35623,8 +35623,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": "[&Common_Word_Skill_Damage] increases by [&Color_Cyan]([V3:100270501]%[-]/[&Color_Cyan][V3:100270502]%[-]/[&Color_Cyan][V3:100270503]%)[-] for each [&Burn] the enemy has (3/4/5)."
+    "DisplayName": "[&Color_Cyan]Banquet of Hellfire[-]",
+    "DisplayDesc": "[&Common_Word_Skill_Damage] increases by [&Color_Cyan]10%[-]/[&Color_Cyan]25%[-]/[&Color_Cyan]50%)[-] for each [&Burn] the enemy has (3/4/5)."
   },
   {
     "ID": 1002706,
@@ -35646,8 +35646,8 @@
     "BOCondiCheck": "100270699",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": "At the end of the character's turn, increases the duration of [&Common_Word_Skill_EnemyAll]' [&Burn] by [V2:100270601] turn(s)."
+    "DisplayName": "[&Color_Cyan]Embers of Hellfire[-]",
+    "DisplayDesc": "At the end of the character's turn, increases the duration of [&Burn] on [&Common_Word_Skill_EnemyAll] by [V2:100270601] turn(s) if there's an enemy afflicted with [&Burn]."
   },
   {
     "ID": 1002707,
@@ -35669,8 +35669,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": "If the target is not afflicted with [&Burn] during attack, [&Common_Word_Skill_Damage] increases by [&Color_Cyan]([V3:100270701]%)[-].\n\n[Lv 80 Additional Effect]\nPerforms [&Common_Word_Skill_ShieldPenetrate] attack."
+    "DisplayName": "[&Color_Cyan]Queen's Baptism[-]",
+    "DisplayDesc": "If the target is not afflicted with [&Burn] on the [&Common_Word_Skill_ActionLast], inflicts [&Color_Cyan]([V3:100270701]%)[-] [&Weaken] at a [&Color_Cyan][R:100270701]%[-] chance.\nThis effect ignores [&DeBuffBlock].\n[&Common_Word_Skill_ValueTurn]: [V2:100270701] turn(s)\n\n[Lv 80 Additional Effect]\nPerforms a [&Common_Word_Skill_ShieldPenetrate] attack."
   },
   {
     "ID": 1002801,
@@ -35692,7 +35692,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Crimson Edge of Condemnation[-]",
     "DisplayDesc": "Manifests a sword of blood under the enemy to attack.\nTarget hit is inflicted with [&Color_Cyan]([V3:100280102]%)[-] [&Bleeding] at a [&Color_Cyan][R:100280102]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:100280102] turn(s)\nIf the target is afflicted with [&Bleeding], [&Common_Word_Skill_Damage] increases by [&Color_Cyan]([V3:100280103]%)[-]."
   },
   {
@@ -35715,7 +35715,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Dancing Crimson Edges[-]",
     "DisplayDesc": "Manifests 3 swords made of blood and throws them toward the enemy.\nTarget hit is inflicted with [&Color_Cyan]([V3:100280202]%)[-] [&Bleeding] at a [&Color_Cyan][R:100280202]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:100280202] turn(s)\nInflicts [&Color_Cyan]([V3:100280203]%)[-] [&BleedingDmg] on the target on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:100280203] turn(s)\n\n[Lv 20 Additional Effect]\nIf the target is already afflicted with [&Bleeding], [&Common_Word_Skill_CriticalRate] increases by [&Color_Cyan]([V3:100280001]%)[-]."
   },
   {
@@ -35738,7 +35738,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Crimson Judgment[-]",
     "DisplayDesc": "Creates a massive guillotine blade and drops it onto [&Common_Word_Skill_EnemyAll].\nTargets hit are inflicted with [&Color_Cyan]([V3:100280303]%)[-] [&Bleeding].\n[&Common_Word_Skill_ValueTurn]: [V2:100280303] turn(s)\nIf the target is afflicted with [&Bleeding], performs a [&Color_Cyan]([V3:100280304]%)[-] [&Common_Word_Skill_DefPenetrate] attack.\n\n[Lv 80 Additional Effect]\nIf the target is afflicted with [&Bleeding], [&Common_Word_Skill_TurnGauge] reduces by [&Color_Cyan]([V3:100280004]%)[-]."
   },
   {
@@ -35761,7 +35761,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Gleaming Red Shadow[-]",
     "DisplayDesc": "When hit, [&Common_Word_Skill_CriticalAttack] does not occur. \n\n[Lv 40 Additional Effect]\nOn [&Common_Word_Skill_TurnStart], increases the [&Bleeding] effect on [&Common_Word_Skill_EnemyAll] by [&Color_Cyan][V3:100280002]%[-].\n[&Common_Word_Skill_ValueTurn]: [V2:100280002] turn(s)"
   },
   {
@@ -35784,7 +35784,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Crimson Erosion[-]",
     "DisplayDesc": "When hit, [&Common_Word_Skill_Damage] decreases by [&Color_Cyan][V3:100280501]%[-] for each [&Bleeding] the attacker has. Stacks up to 5 times.\nIf the target is afflicted with [&Bleeding] when attacking, inflicts [&Color_Cyan]([V3:100280502]%)[-] [&HealRateDown] at a [&Color_Cyan][R:100280502]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:100280502] turn(s)"
   },
   {
@@ -35807,7 +35807,7 @@
     "BOCondiCheck": "100280699",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Blood Sacrifice[-]",
     "DisplayDesc": "If an effect that directly recovers HP activates at the end of the enemy's turn, performs a [&Color_Cyan]([V3:100280601]%)[-] [&Bleeding] [&Common_Word_Skill_DotBuffBurst] attack."
   },
   {
@@ -35830,7 +35830,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Crimson Edge Chain[-]",
     "DisplayDesc": "If the target is afflicted with [&Bleeding], [&Common_Word_Skill_CriticalDamage] increases by [&Color_Cyan]([V3:100280701]%)[-].\nUpon landing [&Common_Word_Skill_CriticalAttack]s, inflicts [&Color_Cyan]([V3:100280702]%)[-] [&Bleeding] on the target.\n[&Common_Word_Skill_ValueTurn]: [V2:100280702] turn(s)\n\n[Lv 60 Additional Effect]\nIf the target is afflicted with [&Bleeding] when attacking, removes [V3:100280003] [&Common_Word_Skill_Random] [&Buff](s) at a [&Color_Cyan][R:100280003]%[-] chance."
   },
   {
@@ -35853,8 +35853,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": "Throws a sharp icicle toward the enemy to attack.\nThe target hit is inflicted with [&Color_Cyan]([V3:100290102]%)[-] [&Frostbite] at a [&Color_Cyan][R:100290102]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:100290102] turn(s)\nIf the target is afflicted with [&Freeze], increases [&Common_Word_Skill_Damage] by [&Color_Cyan]([V3:100290103]%)[-]."
+    "DisplayName": "[&Color_Cyan]Frozen Edge[-]",
+    "DisplayDesc": "Throws a sharp icicle toward the enemy to attack.\nThe target hit is inflicted with [&Color_Cyan]([V3:100290102]%)[-] [&Frostbite] at a [&Color_Cyan][R:100290102]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:100290102] turn(s)\nIf the target is afflicted with [&Freeze], increases [&Common_Word_Skill_Damage] by [&Color_Cyan]([V3:100290103]%)[-].\nIf the target is afflicted with [&Frostbite], but not [&Freeze], inflicts [&Color_Cyan]([V3:100290104]%)[-] [&Freeze] at a [&Color_Cyan][R:100290104]%[-] chance on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:100290104] turn(s)"
   },
   {
     "ID": 1002902,
@@ -35876,7 +35876,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Frosty Gale[-]",
     "DisplayDesc": "Gracefully spins and throws an ice pillar toward the enemy to attack [A:1002902] time(s).\nInflicts [&Color_Cyan]([V3:100290202]%)[-] [&Freeze] on the target at a [&Color_Cyan][R:100290202]%[-] chance on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:100290202] turn(s)\nIf the target is afflicted with [&Frostbite], performs a [&Color_Cyan]([V3:100290203]%)[-] [&Common_Word_Skill_DefPenetrate] attack.\n\n[Lv 20 Additional Effect]\nIf the target is afflicted with [&Frostbite], [&Common_Word_Skill_Damage] increases by [&Color_Cyan]([V3:100290001]%)[-]."
   },
   {
@@ -35899,7 +35899,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Absolute Zero Cocytus[-]",
     "DisplayDesc": "Summons a swirling blizzard to attack [&Common_Word_Skill_EnemyAll] [A:1002903] time(s).\nInflicts [&Color_Cyan]([V3:100290302]%)[-] [&DefDown] at a [&Color_Cyan][R:100290302]%[-] chance [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ValueTurn]: [V2:100290302] turn(s)\nIf the target is afflicted with [&Freeze], removes [&DmgBlockCount] [&Common_Word_Skill_ActionBefore].\nInflicts [&Color_Cyan]([V3:100290305]%)[-] [&Frostbite] on the target [&Common_Word_Skill_ActionAfter]."
   },
   {
@@ -35922,8 +35922,8 @@
     "BOCondiCheck": "100290499",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": "Gains [&Color_Cyan][V3:100290401][-] [&BuffTurn_9999] [&DmgBlockCount] at the end of the enemy's turn.\n\n[Lv 40 Additional Effect]\nOn [&Common_Word_Skill_TurnStart], removes 1 [&Common_Word_Skill_Random] [&DeBuff] if there is an enemy afflicted with [&Frostbite]."
+    "DisplayName": "[&Color_Cyan]Frigid Ice Wall[-]",
+    "DisplayDesc": "Gains [&Color_Cyan][V3:100290401][-] [&DmgBlockCount] at the end of the enemy's turn.\nThis effect ignores [&BuffBlock].\n\n[Lv 40 Additional Effect]\nOn [&Common_Word_Skill_TurnStart], removes 1 [&Common_Word_Skill_Random] [&DeBuff] if there is an enemy afflicted with [&Frostbite]."
   },
   {
     "ID": 1002905,
@@ -35945,7 +35945,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Frost Erosion[-]",
     "DisplayDesc": "When hit, inflicts [&Color_Cyan]([V3:100290501]%)[-] [&Frostbite] on the attacker at a [&Color_Cyan][R:100290501]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:100290501] turn(s)\nWhen hit, increases the [&Frostbite] effect on the attacker by [&Color_Cyan][V3:100290502]%[-] at a [&Color_Cyan][R:100290502]%[-] chance."
   },
   {
@@ -35968,8 +35968,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": "Each time [&Freeze] is inflicted on the enemy, [&Tbl_UnitSkill_Name_1002903]'s [&Common_Word_Skill_CoolTime] time is reduced by 1 turn(s)."
+    "DisplayName": "[&Color_Cyan]Snowflower Cycle[-]",
+    "DisplayDesc": "On [&Common_Word_Skill_TurnStart], reduces [&Tbl_UnitSkill_Name_1002903]'s [&Common_Word_Skill_CoolTime] time by 1 turn if there is an enemy afflicted with [&Freeze] on the enemy  side."
   },
   {
     "ID": 1002907,
@@ -35991,7 +35991,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Frost Breath[-]",
     "DisplayDesc": "When attacking an enemy afflicted with [&Freeze], inflicts [&Color_Cyan]([V3:100290701]%)[-] [&SpdDown].\n[&Common_Word_Skill_ValueTurn]: [V2:100290701] turn(s)\n\n[Lv 60 Additional Effect]\nIf there are 3 or more enemies afflicted with [&Frostbite] when attacking, [&Common_Word_Skill_CriticalRate] increases by [&Color_Cyan]([V3:100290003]%)[-].\n\n[Lv 80 Additional Effect]\nIf the target is afflicted with [&Frostbite], [&Common_Word_Skill_CriticalDamage] increases by [&Color_Cyan]([V3:100290004]%)[-]."
   },
   {

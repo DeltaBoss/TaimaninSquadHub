@@ -10116,8 +10116,8 @@
     "SkillID2": 23002,
     "SkillID3": 0,
     "SkillID4": 0,
-    "DisplayName": "Infested Soldier M-01",
-    "DisplayDesc": "A former UFS Personal Powered Exoskeleton Unit agent, now reanimated from death by the Revenant's miasma and controlled as a soulless puppet.\n\nGlistening red masses of flesh have metastasized like cancer cells across the high-tech powered exoskeleton, covering its entire body. In place of severed neural signals, grotesque red eyeballs sprouting throughout the fleshy growth forcefully drive the suit's precision hydraulic actuators.\n\nIn particular, the right arm, which is completely swallowed by the twisted flesh, has hideously mutated into a massive blade of organic bone that tears the living to shreds."
+    "DisplayName": "Infested Soldier F-01",
+    "DisplayDesc": "A former UFS Personal Powered Exoskeleton Unit agent, now reanimated from death by the Revenant's miasma and controlled as a soulless puppet.\n\nGlistening red masses of flesh have metastasized like cancer cells across the high-tech powered exoskeleton, covering its entire body. In place of severed neural signals, grotesque red eyeballs sprouting throughout the fleshy growths forcibly drive the precision hydraulic actuators.\n\nIn particular, the twisted flesh, hideously intertwined with the right arm holding the gun barrel, immediately aims and pierces through the living the moment it detects them."
   },
   {
     "ID": 231,
@@ -10160,8 +10160,8 @@
     "SkillID2": 23102,
     "SkillID3": 0,
     "SkillID4": 0,
-    "DisplayName": "Infested Soldier F-01",
-    "DisplayDesc": "A former UFS Personal Powered Exoskeleton Unit agent, now reanimated from death by the Revenant's miasma and controlled as a soulless puppet.\n\nGlistening red masses of flesh have metastasized like cancer cells across the high-tech powered exoskeleton, covering its entire body. In place of severed neural signals, grotesque red eyeballs sprouting throughout the fleshy growths forcibly drive the precision hydraulic actuators.\n\nIn particular, the twisted flesh, hideously intertwined with the right arm holding the gun barrel, immediately aims and pierces through the living the moment it detects them."
+    "DisplayName": "Infested Soldier M-01",
+    "DisplayDesc": "A former UFS Personal Powered Exoskeleton Unit agent, now reanimated from death by the Revenant's miasma and controlled as a soulless puppet.\n\nGlistening red masses of flesh have metastasized like cancer cells across the high-tech powered exoskeleton, covering its entire body. In place of severed neural signals, grotesque red eyeballs sprouting throughout the fleshy growth forcefully drive the suit's precision hydraulic actuators.\n\nIn particular, the right arm, which is completely swallowed by the twisted flesh, has hideously mutated into a massive blade of organic bone that tears the living to shreds."
   },
   {
     "ID": 232,
@@ -13233,7 +13233,7 @@
     "ACC": 0,
     "EVD": 0,
     "EffTypeInt": 0,
-    "AcquisitionID": 0,
+    "AcquisitionID": 10002,
     "AniGroup": 2,
     "SkillAuraID": 30100,
     "SkillID1": 30101,

@@ -5037,7 +5037,7 @@
     "SkillSlot": 25101,
     "SkillID": 25111,
     "AcquisitionID": 0,
-    "DisplayName": "[&Color_Orange][-]"
+    "DisplayName": "[&Color_Orange]Yakuyoke Oni Flintlock[-]"
   },
   {
     "ID": 25102,
@@ -5061,7 +5061,7 @@
     "SkillSlot": 25102,
     "SkillID": 25112,
     "AcquisitionID": 0,
-    "DisplayName": "[&Color_Orange][-]"
+    "DisplayName": "[&Color_Orange]Sakura Torii Shooter[-]"
   },
   {
     "ID": 25301,
@@ -6177,9 +6177,9 @@
     "AttachModel": "prf_weapon_301_1",
     "OptType": 6,
     "OptValue": 57,
-    "NeedFrag": 0,
-    "ItemReqID": 0,
-    "CreateBtnString": "Tbl_UnitWeapon_MakeBtnStr_2",
+    "NeedFrag": 15,
+    "ItemReqID": 6154,
+    "CreateBtnString": "",
     "PortalSummonFlag": "",
     "BookIdx": 17,
     "ProductType": 3,
