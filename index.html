@@ -77,7 +77,7 @@
         </div>
       </div>
       <div class="advancedFilters">
-        <p>Advanced Filters</p>
+        <p>Advanced Filters (coming soon)</p>
       </div>
       <div id="selectorField">
         <div v-for="id in displayedUnits" :key="id" class="selectorElement" :class="['rarity-' + unitCache[id].rarity, { unitSelected: id === selectedUnit.id }]" @click="selectNewUnit(id)">
@@ -572,6 +572,7 @@
       "eBOFunc_DmgRateDeBuffCnt/Bleeding": "% damage increase per bleeding debuff",
       "eBOFunc_DmgRateDeBuffCnt/Burn": "% damage increase per burn debuff",
       "eBOFunc_DmgRateDeBuffCnt/Monboss": "",
+      "eBOFunc_DmgRateDeBuffCnt/Overload": "% damage increase per overload debuff",
       "eBOFunc_DmgRateDeBuffCnt/Poison": "% damage increase per poison debuff",
       "eBOFunc_DmgRateDeBuffValue/DefDown": "% damage increase by enemy defense debuff",
       "eBOFunc_DmgRateShieldValueSelf": "Increase damage by % of own shield",
@@ -669,15 +670,16 @@
       "eBOCond_EnemyHasBuffUnitCnt3/Freeze": "3 enemies have freeze debuff",
       "eBOCond_EnemyHasBuffUnitCnt4/Freeze": "4 enemies have freeze debuff",
       "eBOCond_EnemyHasBuffMoreCnt3/GroupAllBuff": "3 or more buffs among all enemies",
-      "eBOCond_EnemyHasBuffMoreCnt3/Poison": "3 or more poison debuffs ?among all enemies?",
+      "eBOCond_EnemyHasBuffMoreCnt3/Overload":"3 or more overload debuffs among all enemies",
+      "eBOCond_EnemyHasBuffMoreCnt3/Poison": "3 or more poison debuffs among all enemies",
       "eBOCond_EnemyHasBuffMoreCnt4/GroupAllBuff": "4 or more buffs among all enemies",
-      "eBOCond_EnemyHasBuffMoreCnt4/Poison": "4 or more poison debuffs ?among all enemies?",
+      "eBOCond_EnemyHasBuffMoreCnt4/Poison": "4 or more poison debuffs among all enemies",
       "eBOCond_EnemyHasBuffMoreCnt5/Burn": "Target has 5 or more burn debuffs",
       "eBOCond_EnemyHasBuffMoreCnt5/GroupAllBuff": "5 or more buffs among all enemies",
-      "eBOCond_EnemyHasBuffMoreCnt5/GroupAllDeBuff": "?Any? enemy has 5 or more",
-      "eBOCond_EnemyHasBuffMoreCnt4/GroupAllDeBuff": "?Any? enemy has 4 or more",
-      "eBOCond_EnemyHasBuffMoreCnt3/GroupAllDeBuff": "?Any? enemy has 3 or more",
-      "eBOCond_EnemyHasBuffMoreCnt5/Poison": "5 or more poison debuffs ?among all enemies?",
+      "eBOCond_EnemyHasBuffMoreCnt5/GroupAllDeBuff": "5 or more debuffs among all enemies",
+      "eBOCond_EnemyHasBuffMoreCnt4/GroupAllDeBuff": "4 or more debuffs among all enemies",
+      "eBOCond_EnemyHasBuffMoreCnt3/GroupAllDeBuff": "3 or more debuffs among all enemies",
+      "eBOCond_EnemyHasBuffMoreCnt5/Poison": "5 or more poison debuffs among all enemies",
       "eBOCond_HasBuff/All": "Has any buff",
       "eBOCond_HasBuff/Athanasia": "Has immortal buff",
       "eBOCond_HasBuff/AtkUp": "Has attack buff",
@@ -752,6 +754,7 @@
       "eBOCond_IsDmgTypeByTurn/NotAllHit": "",
       "eBOCond_IsEnemyHasBuff/AccDown": "",
       "eBOCond_IsEnemyHasBuff/Confuse": "",
+      "eBOCond_IsEnemyHasBuff/Overload":"Targeted enemy has overload debuff",
       "eBOCond_IsEnemyHasBuff/Poison": "Targeted enemy has poison debuff",
       "eBOCond_IsEnemySameAttrMoreCnt/1": "",
       "eBOCond_IsEnemySameAttrMoreCnt/2": "",
@@ -985,7 +988,15 @@
       return str.substring(closingTag + 2) + " " + str.substring(0, closingTag+1);
     }
 
-    function skillJsonToObj(skillJson, skillId) {
+    function fillInSkillDescription(rawString, lookupDict) {
+      return rawString.replace(/\[([^\]]*)\]/g, (match, token) => {
+        if (token === "-" || token.startsWith("&Color_")) return "";
+        if (token.includes(":")) return ":";
+        return lookupDict[token].Text_ENG ?? match;
+      });
+    }
+
+    function skillJsonToObj(skillJson, skillId, stringLookup) {
       const effectReferences = typeof(skillJson.BOList) == "number" ? String(skillJson.BOList) : skillJson.BOList.split("/");
       const effectObjects = []
       for(let effectId of effectReferences) {
@@ -996,7 +1007,7 @@
         id:skillId,
         isPassive:skillJson.SkillBtnType == -1,
         name:cleanString(skillJson.DisplayName ?? "SKILL_NAME"),
-        desc:skillJson.DisplayDesc ?? "SKILL_DESC",
+        desc: fillInSkillDescription(skillJson.DisplayDesc ?? "SKILL_DESC", stringLookup),
         icon:skillJson.Icon,
         cooldown:skillJson.Turn,
         numAttacks:skillJson.SkillAtkCnt,
@@ -1186,6 +1197,14 @@
         if (!battleOptionDataReq.ok) throw new Error(`HTTP ${battleOptionDataReq.status}`)
         battleOptionData = JSON.parse(await battleOptionDataReq.text());
 
+        const stringDataReq = await fetch('https://raw.githubusercontent.com/DeltaBoss/TaimaninSquadHub/refs/heads/main/json/TaimaninSquad_Strings.json');
+        if (!stringDataReq.ok) throw new Error(`HTTP ${stringDataReq.status}`)
+        const stringData = JSON.parse(await stringDataReq.text()).reduce((acc, entry) => {
+          acc[entry.ID] = entry
+          return acc
+        }, {});
+        console.log(stringData);
+
         skillData = skillData.reduce((acc, entry) => {
           acc[entry.ID] = entry
           return acc
@@ -1235,19 +1254,19 @@
           }
           if(unit.SkillID1) {
             const skillYaml = skillData[unit.SkillID1];
-            unitCache[unit.ID].skills.push(skillJsonToObj(skillYaml, unit.SkillID1));
+            unitCache[unit.ID].skills.push(skillJsonToObj(skillYaml, unit.SkillID1, stringData));
           }
           if(unit.SkillID2) {
             const skillYaml = skillData[unit.SkillID2];
-            unitCache[unit.ID].skills.push(skillJsonToObj(skillYaml, unit.SkillID2));
+            unitCache[unit.ID].skills.push(skillJsonToObj(skillYaml, unit.SkillID2, stringData));
           }
           if(unit.SkillID3) {
             const skillYaml = skillData[unit.SkillID3];
-            unitCache[unit.ID].skills.push(skillJsonToObj(skillYaml, unit.SkillID3));
+            unitCache[unit.ID].skills.push(skillJsonToObj(skillYaml, unit.SkillID3, stringData));
           }
           if(unit.SkillID4) {
             const skillYaml = skillData[unit.SkillID4];
-            unitCache[unit.ID].skills.push(skillJsonToObj(skillYaml, unit.SkillID4));
+            unitCache[unit.ID].skills.push(skillJsonToObj(skillYaml, unit.SkillID4, stringData));
           }
           //console.log(unitCache[unit.ID]);
           if(unit.BookIdx !== 0) {
@@ -1293,7 +1312,7 @@
             name:weapon.DisplayName,
             icon:weapon.Icon ?? "",
             skillId:weapon.SkillID,
-            skill:skillJsonToObj(skillData[weapon.SkillID], weapon.SkillID),
+            skill:skillJsonToObj(skillData[weapon.SkillID], weapon.SkillID, stringData),
             skillTarget:weapon.SkillSlot,
             bonusStat:weaponStatLookup[weapon.OptType] ?? "? Stat", //10=hp, 5=crate, 
             bonusValue:weapon.OptValue
