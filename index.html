@@ -44,7 +44,7 @@
           </div>
         </div>
         <div class="searchRow">
-          <input type="text" alt="search" id="searchbar" :value="searchQuery" @input="onSearchInput">
+          <input type="text" alt="search" id="searchbar" :value="searchQuery" @input="onSearchInput" placeholder="Search names or effects, e.g. 'Shiranui', or 'poison'">
           <button class="btn sortToggle" @click="toggleDisplayOrder">{{sortingIsAZ ? "A-Z" : "Id"}}</button>
           <label class="btn unreleasedToggle"><input type="checkbox" :checked="showUnreleased" @change="toggleUnreleased">Unreleased units</label>
         </div>
@@ -137,7 +137,7 @@
             <!-- Both views share one grid cell; the inactive one is invisible but keeps its height -->
             <div class="skillBody">
             <div :class="{ hiddenView: shownDescriptions.has(skill.id) }">
-            <p>Cooldown: {{ skill.cooldown }} || Number of hits: {{ skill.numAttacks }} {{ skill.statScaling.length > 0 && skill.statScaling[0] !== "" ? ("|| Scales with: "+ skill.statScaling.join(", ")):"" }}</p>
+            <p>Cooldown: {{ skill.cooldown }} {{ skill.numAttacks > 0 ? ("|| Number of hits: "+ skill.numAttacks + (skill.numAdditionalAttacks != 0 ? " (+"+skill.numAdditionalAttacks+")" : "")) : "" }} {{ skill.statScaling.length > 0 && skill.statScaling[0] !== "" ? ("|| Scales with: "+ skill.statScaling.join(", ")):"" }}</p>
             <p>
               <template v-for="(level, index) in skill.skillLevels" :key="index">
                 <span>{{ SKILL_LOOKUP[level] ?? level }}</span>
@@ -170,7 +170,7 @@
             </div>
             <div class="skillBody">
             <div :class="{ hiddenView: shownDescriptions.has(weap.skillId) }">
-            <p>Cooldown: {{ weap.skill.cooldown }} || Number of hits: {{ weap.skill.numAttacks }} {{ weap.skill.statScaling.length > 0 && weap.skill.statScaling[0] !== "" ? ("|| Scales with: "+ weap.skill.statScaling.join(", ")):"" }}</p>
+            <p><b>+{{weap.bonusValue+"%"+" "+weap.bonusStat}}</b> || Cooldown: {{ weap.skill.cooldown }} {{ weap.skill.numAttacks > 0 ? ("|| Number of hits: "+ weap.skill.numAttacks + (weap.skill.numAdditionalAttacks != 0 ? " (+"+weap.skill.numAdditionalAttacks+")" : "")) : "" }}  {{ weap.skill.statScaling.length > 0 && weap.skill.statScaling[0] !== "" ? ("|| Scales with: "+ weap.skill.statScaling.join(", ")):"" }}</p>
             <p>
               <template v-for="(level, index) in weap.skill.skillLevels" :key="index">
                 <span>{{ SKILL_LOOKUP[level] ?? level }}</span>
@@ -367,6 +367,7 @@
       icon:"",
       cooldown:0,
       numAttacks:0,
+      numAdditionalAttacks:0,
       skillLevels:["","","","",""],
       statScaling:[],
       effectObjects:[],
@@ -406,8 +407,8 @@
       "eBOFunc_ActionSkill/3": "Use 3rd skill",
       "eBOFunc_ActionSkill/4": "Use 4th skill",
       "eBOFunc_ActionSkill/5": "Use 5th skill",
-      "eBOFunc_AddAttack": "Perform 1 additional attack",
-      "eBOFunc_AddAttack/1": "",
+      "eBOFunc_AddAttack": "Perform additional attack(s)",
+      "eBOFunc_AddAttack/1": "Perform 1 additional attack",
       "eBOFunc_AddBuff/AccUp": "Accuracy buff",
       "eBOFunc_AddBuff/AllyProtection": "Protect ally buff",
       "eBOFunc_AddBuff/Athanasia": "Immortal buff",
@@ -988,11 +989,26 @@
       return str.substring(closingTag + 2) + " " + str.substring(0, closingTag+1);
     }
 
-    function fillInSkillDescription(rawString, lookupDict) {
-      return rawString.replace(/\[([^\]]*)\]/g, (match, token) => {
-        if (token === "-" || token.startsWith("&Color_")) return "";
-        if (token.includes(":")) return ":";
-        return lookupDict[token].Text_ENG ?? match;
+    function descVarToLocal(variable, id, skillJson) {
+      switch(variable) {
+      case "V1": return battleOptionData[id]["val1"];
+      case "V2": return battleOptionData[id]["val2"];
+      case "V3": return battleOptionData[id]["val3"];
+      case "R": return battleOptionData[id]["inflictRate"];
+      case "A": return skillJson.SkillAtkCnt;
+      case "AD": return skillJson.SkillAddAtkCnt;
+      default: console.log("Missing mapping descVarToLocal: "+variable); return "ERROR";
+      }
+    }
+
+    function fillInSkillDescription(rawString, lookupDict, skillJson) {
+      return rawString.replace(/\[&?([^\]]*)\]/g, (match, token) => {
+        if (token === "-" || token.startsWith("Color_")) return "";
+        if (token.includes(":")) {
+          let split = token.split(":"); //variable:boId
+          return descVarToLocal(split[0], split[1], skillJson);
+        }
+        return lookupDict[token]?.Text_ENG ?? match;
       });
     }
 
@@ -1007,10 +1023,11 @@
         id:skillId,
         isPassive:skillJson.SkillBtnType == -1,
         name:cleanString(skillJson.DisplayName ?? "SKILL_NAME"),
-        desc: fillInSkillDescription(skillJson.DisplayDesc ?? "SKILL_DESC", stringLookup),
+        desc: fillInSkillDescription(fillInSkillDescription(skillJson.DisplayDesc ?? "SKILL_DESC", stringLookup, skillJson),stringLookup, skillJson),
         icon:skillJson.Icon,
         cooldown:skillJson.Turn,
         numAttacks:skillJson.SkillAtkCnt,
+        numAdditionalAttacks:skillJson.SkillAddAtkCnt,
         skillLevels:skillJson.SkillLevel?.split("/") ?? "",
         statScaling:skillJson.DmgBase?.split("/").map(orig => ABBREVIATION_LOOKUP[orig.toLowerCase().replace("[","").replace("]","")] ?? orig) ?? [],
         effectObjects: effectObjects,
@@ -1187,7 +1204,10 @@
 
         const skillDataReq = await fetch('https://raw.githubusercontent.com/DeltaBoss/TaimaninSquadHub/refs/heads/main/json/TaimaninSquad_AllSkills.json');
         if (!skillDataReq.ok) throw new Error(`HTTP ${skillDataReq.status}`)
-        let skillData = JSON.parse(await skillDataReq.text());
+        let skillData = JSON.parse(await skillDataReq.text()).reduce((acc, entry) => {
+          acc[entry.ID] = entry
+          return acc
+        }, {});
 
         const weaponDataReq = await fetch('https://raw.githubusercontent.com/DeltaBoss/TaimaninSquadHub/refs/heads/main/json/TaimaninSquad_AllWeapons.json');
         if (!weaponDataReq.ok) throw new Error(`HTTP ${weaponDataReq.status}`)
@@ -1195,7 +1215,10 @@
 
         const battleOptionDataReq = await fetch('https://raw.githubusercontent.com/DeltaBoss/TaimaninSquadHub/refs/heads/main/json/TaimaninSquad_AllBOs.json');
         if (!battleOptionDataReq.ok) throw new Error(`HTTP ${battleOptionDataReq.status}`)
-        battleOptionData = JSON.parse(await battleOptionDataReq.text());
+        battleOptionData = JSON.parse(await battleOptionDataReq.text()).reduce((acc, entry) => {
+          acc[entry.ID] = entry
+          return acc
+        }, {});
 
         const stringDataReq = await fetch('https://raw.githubusercontent.com/DeltaBoss/TaimaninSquadHub/refs/heads/main/json/TaimaninSquad_Strings.json');
         if (!stringDataReq.ok) throw new Error(`HTTP ${stringDataReq.status}`)
@@ -1203,20 +1226,18 @@
           acc[entry.ID] = entry
           return acc
         }, {});
-        console.log(stringData);
-
-        skillData = skillData.reduce((acc, entry) => {
-          acc[entry.ID] = entry
-          return acc
-        }, {});
-        battleOptionData = battleOptionData.reduce((acc, entry) => {
-          acc[entry.ID] = entry
-          return acc
-        }, {});
+        //console.log(stringData);
 
         const weaponStatLookup = {
-          5:"HP",
-          10:"ATK"
+          5:"crit rate",
+          6:"crit dmg",
+          7:"crit res",
+          8:"acc",
+          9:"eva",
+          10:"hp",
+          11:"atk",
+          12:"def",
+          13:"spd"
         };
 
         loadingStatus.value = "Building unit cache...";
@@ -1315,7 +1336,7 @@
             skill:skillJsonToObj(skillData[weapon.SkillID], weapon.SkillID, stringData),
             skillTarget:weapon.SkillSlot,
             bonusStat:weaponStatLookup[weapon.OptType] ?? "? Stat", //10=hp, 5=crate, 
-            bonusValue:weapon.OptValue
+            bonusValue:weapon.OptValue/10
           };
           tmpWeap.skill.name = "<" + cleanString(weapon.DisplayName) + "> " + cleanString(skillData[weapon.SkillSlot].DisplayName);
           unitCache[weapon.UnitID].weapons.push(tmpWeap);
@@ -1611,7 +1632,10 @@
     }).mount('#app')
   </script>
   <footer class="siteFooter">
-    TaimaninSquadHub is a fan project. All assets are owned by Gremory Games. This site does not use cookies.
+    <p>TaimaninSquadHub is a fan project. All assets are owned by Gremory Games.</p>
+    <p>This site does not store any data.</p>
+    <p>Find this project on <a href="https://github.com/DeltaBoss/TaimaninSquadHub/tree/main">github</a></p>
+    <p>By using this site you accept that Shiranui is the dev's wife.</p>
   </footer>
 </body>
 </html>
