@@ -3,6 +3,12 @@ Mainly client-side helper site for the TaimaninSquad game (https://taimaninsquad
 
 The site is automatically released under (https://deltaboss.github.io/TaimaninSquadHub/), but you can also run it in yourself; simply open the index.html in your browser.
 
+## In dev features:
+- Codex: Advanced filters
+- Codex: Fix skills with special conditions
+- Team builder
+
+
 ## Disclaimers
 This project is a non-commercial fan project.
 
