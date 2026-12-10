@@ -1187,9 +1187,9 @@
     const loadingStatus = ref("Init")
 
     let battleOptionData = null;
-    async function loadData(loadCached = true) {
+    async function loadData(loadCached = false) {
       if(loadCached) {
-        loadingStatus.value = "Getting JSON from GitHub...";
+        loadingStatus.value = "Getting cached JSON from GitHub...";
 
         const unitDataReq = await fetch('https://raw.githubusercontent.com/DeltaBoss/TaimaninSquadHub/refs/heads/main/json/unitCache.json');
         if (!unitDataReq.ok) throw new Error(`HTTP ${unitDataReq.status}`)
