@@ -22,6 +22,7 @@
       <nav class="mainNav">
         <ul>
           <li v-for="(p, key) in pages" :key="key"><a :href="'#' + key" :class="{ active: page === key }">{{ p.label }}</a></li>
+          <li class="navSoon"><span>Team Builder</span></li>
           <li class="navSoon"><span>Stat Ranking</span></li>
         </ul>
       </nav>
