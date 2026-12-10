@@ -67,13 +67,13 @@
           <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.balancedFilter}" @click="toggleSimpleFilter('balancedFilter')"><img src="img/type_bal.png" class="simpleFilterButtonImage"/></button>
         </div>
         <div class="filterGroup" aria-label="Trait">
-          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.moonFilter}" @click="toggleSimpleFilter('moonFilter')"><img src="img/UnitDisPosition_1_Big.png" class="simpleFilterButtonImage" /></button>
-          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.marsFilter}" @click="toggleSimpleFilter('marsFilter')"><img src="img/UnitDisPosition_2_Big.png" class="simpleFilterButtonImage"/></button>
-          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.mercuryFilter}" @click="toggleSimpleFilter('mercuryFilter')"><img src="img/UnitDisPosition_3_Big.png" class="simpleFilterButtonImage"/></button>
-          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.jupiterFilter}" @click="toggleSimpleFilter('jupiterFilter')"><img src="img/UnitDisPosition_4_Big.png" class="simpleFilterButtonImage"/></button>
-          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.venusFilter}" @click="toggleSimpleFilter('venusFilter')"><img src="img/UnitDisPosition_5_Big.png" class="simpleFilterButtonImage"/></button>
-          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.saturnFilter}" @click="toggleSimpleFilter('saturnFilter')"><img src="img/UnitDisPosition_6_Big.png" class="simpleFilterButtonImage"/></button>
-          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.sunFilter}" @click="toggleSimpleFilter('sunFilter')"><img src="img/UnitDisPosition_7_Big.png" class="simpleFilterButtonImage"/></button>
+          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.moonFilter}" @click="toggleSimpleFilter('moonFilter')"><img src="img/moon-t.svg" class="simpleFilterButtonImage" /></button>
+          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.marsFilter}" @click="toggleSimpleFilter('marsFilter')"><img src="img/mars-t.svg" class="simpleFilterButtonImage"/></button>
+          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.mercuryFilter}" @click="toggleSimpleFilter('mercuryFilter')"><img src="img/mercury-t.svg" class="simpleFilterButtonImage"/></button>
+          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.jupiterFilter}" @click="toggleSimpleFilter('jupiterFilter')"><img src="img/jupiter-t.svg" class="simpleFilterButtonImage"/></button>
+          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.venusFilter}" @click="toggleSimpleFilter('venusFilter')"><img src="img/venus-t.svg" class="simpleFilterButtonImage"/></button>
+          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.saturnFilter}" @click="toggleSimpleFilter('saturnFilter')"><img src="img/saturn-t.svg" class="simpleFilterButtonImage"/></button>
+          <button class="simpleFilterButton" :class="{simpleFilterButtonInactive:!simpleFilterStates.sunFilter}" @click="toggleSimpleFilter('sunFilter')"><img src="img/sun-t.svg" class="simpleFilterButtonImage"/></button>
         </div>
       </div>
       <div class="advancedFilters">
@@ -99,7 +99,7 @@
               {{typeLookup.text}}
               <img :src="'img/role_'+ roleLookup.img + '.png'" :alt="roleLookup.text" class="inlineIcon" />
               {{roleLookup.text}}
-              <img :src="'img/UnitDisPosition_'+ traitLookup.img + '_Big.png'" :alt="traitLookup.text" class="inlineIcon" />
+              <img :src="'img/'+ traitLookup.img + '.svg'" :alt="traitLookup.text" class="inlineIcon" />
               {{traitLookup.text}}
             </span>
           </div>
@@ -266,13 +266,13 @@
     const DEFAULT_ROLE = { img: 'sup', text: '???' }
 
     const TRAIT_LOOKUP = {
-      1: { img: '1', text: 'Moon' },
-      2: { img: '2', text: 'Mars' },
-      3: { img: '3', text: 'Mercury' },
-      4: { img: '4', text: 'Jupiter' },
-      5: { img: '5', text: 'Venus' },
-      6: { img: '6', text: 'Saturn' },
-      7: { img: '7', text: 'Sun' }
+      1: { img: 'moon', text: 'Moon' },
+      2: { img: 'mars', text: 'Mars' },
+      3: { img: 'mercury', text: 'Mercury' },
+      4: { img: 'jupiter', text: 'Jupiter' },
+      5: { img: 'venus', text: 'Venus' },
+      6: { img: 'saturn', text: 'Saturn' },
+      7: { img: 'sun', text: 'Sun' }
     }
     const DEFAULT_TRAIT = { img: '7', text: '???' }
 
@@ -1187,11 +1187,11 @@
     const loadingStatus = ref("Init")
 
     let battleOptionData = null;
-    async function loadData(loadCached = false) {
+    async function loadData(loadCached = true) {
       if(loadCached) {
         loadingStatus.value = "Getting JSON from GitHub...";
 
-        const unitDataReq = await fetch('https://raw.githubusercontent.com/DeltaBoss/TaimaninSquadHub/refs/heads/main/unitCache.json');
+        const unitDataReq = await fetch('https://raw.githubusercontent.com/DeltaBoss/TaimaninSquadHub/refs/heads/main/json/unitCache.json');
         if (!unitDataReq.ok) throw new Error(`HTTP ${unitDataReq.status}`)
         Object.assign(unitCache, JSON.parse(await unitDataReq.text()));
       } else {
