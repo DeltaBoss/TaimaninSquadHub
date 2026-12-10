@@ -1187,7 +1187,7 @@
     const loadingStatus = ref("Init")
 
     let battleOptionData = null;
-    async function loadData(loadCached = false) {
+    async function loadData(loadCached = true) {
       if(loadCached) {
         loadingStatus.value = "Getting cached JSON from GitHub...";
 
@@ -1615,7 +1615,7 @@
         // Add a page: define its component above, add a <template> block, add one entry here
         const pages = {
           codex: { label: 'Unit Codex', component: UnitCodex },
-          teambuilder: { label: 'Team Builder', component: TeamBuilder }
+          //teambuilder: { label: 'Team Builder', component: TeamBuilder }
         }
 
         // Page key from the URL hash (#codex); unknown or empty hash falls back to the codex
