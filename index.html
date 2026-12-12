@@ -507,6 +507,7 @@
       "eBOFunc_BuffValue/AtkUp": "Attack buff increase",
       "eBOFunc_BuffValue/CriRateUp": "Crit rate buff increase",
       "eBOFunc_BuffValue/DmgBlockCount": "Protective shields increase",
+      "eBOFunc_BuffValue/DmgReflect": "Damage reflect buff increase",
       "eBOFunc_BuffValue/Shield": "Shield buff increase",
       "eBOFunc_BuffValue/SpdUp": "Speed buff increase",
       "eBOFunc_BuffValue/Strengthen": "Power up buff increase",
@@ -537,6 +538,7 @@
       "eBOFunc_DeBuffClear/Rnd": "Removes random debuff",
       "eBOFunc_DeBuffClear/Shield": "Removes shield buff",
       "eBOFunc_DeBuffClear/SpdDown": "Removes speed debuffs",
+      "eBOFunc_DeBuffCopySelf/Rnd": "Copy random debuff from self onto target",
       "eBOFunc_DeBuffGiveRateUp": "",
       "eBOFunc_DeBuffTakeRateDown": "Reduces chance to be inflicted by debuffs",
       "eBOFunc_DeBuffTurn/Absorb": "",
@@ -659,7 +661,7 @@
       "eBOTarget_Self": "This unit",
       "eBOTarget_SelfOther": "This unit and 1 ally",
       "eBOTarget_SpdMoreAllUnit/2": "",
-      "eBOTarget_SpdMoreEnemy/1": "",
+      "eBOTarget_SpdMoreEnemy/1": "1 enemy with the highest speed",
       "eBOTarget_TurnGaugeMoreEnemy/1": "",
       "eBOTarget_TurnOwnerUnit": "",
     }
@@ -696,6 +698,7 @@
       "eBOCond_HasBuff/SpdUp": "Has speed buff",
       "eBOCond_HasBuff/Stealth": "Has stealth buff",
       "eBOCond_HasBuff/Stealth&&eBOCond_IsSkill/3": "Has stealth buff and uses 3rd skill",
+      "eBOCond_HasBuff/Strengthen": "Has power-up buff",
       "eBOCond_HasBuffMoreCnt/1": "Has 1 or more buffs",
       "eBOCond_HasBuffMoreCnt/2": "Has 2 or more buffs",
       "eBOCond_HasBuffMoreCnt/3": "Has 3 or more buffs",
@@ -832,7 +835,7 @@
       "eBOCond_HasBuffMoreCnt/4": "Has 4 or more buffs",
       "eBOCond_HasBuffMoreCnt/5": "Has 5 or more buffs",
       "eBOCond_HasDeBuff/AccDown": "Has accuracy debuff",
-      "eBOCond_HasDeBuff/All": "",
+      "eBOCond_HasDeBuff/All": "Has any debuff",
       "eBOCond_HasDeBuff/AtkDown": "Has attack debuff",
       "eBOCond_HasDeBuff/Bleeding": "Has bleeding debuff",
       "eBOCond_HasDeBuff/Bleeding&&eBOCond_IsDmgTypeByJudge/CriHit": "?Attack/Hit? on enemy with bleed debuff is a crit",
@@ -854,8 +857,8 @@
       "eBOCond_HasDeBuff/SpdDown": "Has speed debuff",
       "eBOCond_HasDeBuff/Stun": "Has faint debuff",
       "eBOCond_HasDeBuff/Weaken": "Has weaken debuff",
-      "eBOCond_HasDeBuffLessCnt/1": "",
-      "eBOCond_HasDeBuffLessCnt/2": "",
+      "eBOCond_HasDeBuffLessCnt/1": "Has 1 or less debuffs",
+      "eBOCond_HasDeBuffLessCnt/2": "Has 2 or less debuffs",
       "eBOCond_HasDeBuffMoreCnt/1": "Has 1 or more debuffs",
       "eBOCond_HasDeBuffMoreCnt/2": "Has 2 or more debuffs",
       "eBOCond_HasDeBuffMoreCnt/2&&eBOCond_HasDeBuff/Poison": "Has more than 2 debuffs, including a poison debuff",
@@ -871,6 +874,7 @@
       "eBOCond_HasNotDeBuff/All": "Does not have any debuff",
       "eBOCond_HasNotDeBuff/BleedingDmg": "Does not have bleeding vulnerability debuff",
       "eBOCond_HasNotDeBuff/Burn": "Does not have burn debuff",
+      "eBOCond_HasNotDeBuff/Confuse": "Does not have confusion debuff",
       "eBOCond_HasNotDeBuff/ElecShock": "Does not have electrocuted debuff",
       "eBOCond_HasNotDeBuff/Freeze": "Does not have freeze debuff",
       "eBOCond_HasNotDeBuff/Frostbite": "Does not have frostbite debuff",
@@ -883,7 +887,9 @@
       "eBOCond_IsAddBuffDebuff/DmgReflect": "Received damage reflect buff",
       "eBOCond_IsAddBuffDebuff/HealTurn": "Received heal over time buff",
       "eBOCond_IsAddBuffDebuff/SpdUp": "Received speed buff",
-      "eBOCond_IsAllyDeadCnt/2": "",
+      "eBOCond_IsAllyDeadCnt/1": "1 ally is dead",
+      "eBOCond_IsAllyDeadCnt/2": "2 allies are dead",
+      "eBOCond_IsAllyDeadCnt/3": "3 allies are dead",
       "eBOCond_IsBattleActionType/StrongDamage": "",
       "eBOCond_IsBoss": "Is boss",
       "eBOCond_IsDmgTypeByAction/CriHit": "?Hit? by a crit attack",
@@ -897,6 +903,7 @@
       "eBOCond_IsNotUnitAttr/Destruction": "Is not power type",
       "eBOCond_IsNotUnitAttr/Destruction&&eBOCond_IsNotUnitAttr/Balance": "Is not power type and not balance type",
       "eBOCond_IsNotUnitAttr/Technique": "Is not technique type",
+      "eBOCond_IsNotUnitClass/Class_ATK": "Is not offense role",
       "eBOCond_IsNotUnitDisposition/Mon": "Does not have moon trait",
       "eBOCond_IsRemoveBuffDebuff/All": "Any buff is removed",
       "eBOCond_IsRemoveBuffDebuff/SpdDown": "",
@@ -991,10 +998,10 @@
 
     function descVarToLocal(variable, id, skillJson) {
       switch(variable) {
-      case "V1": return battleOptionData[id]["val1"];
-      case "V2": return battleOptionData[id]["val2"];
-      case "V3": return battleOptionData[id]["val3"];
-      case "R": return battleOptionData[id]["inflictRate"];
+      case "V1": return battleOptionData[id]["BOFuncValue1"];
+      case "V2": return battleOptionData[id]["BOFuncValue2"];
+      case "V3": return battleOptionData[id]["BOFuncValue3"];
+      case "R": return battleOptionData[id]["BOFuncRate"];
       case "A": return skillJson.SkillAtkCnt;
       case "AD": return skillJson.SkillAddAtkCnt;
       default: console.log("Missing mapping descVarToLocal: "+variable); return "ERROR";
