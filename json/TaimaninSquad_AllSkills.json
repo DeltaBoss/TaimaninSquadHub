@@ -4160,7 +4160,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Shizuru of Flowers[-]",
-    "DisplayDesc": "When hit by an all-target attack, restores [&HP] of an ally with the lowest [&HP] by [&Color_Cyan][V3:290401]%[-] of the target's Max. [&HP]"
+    "DisplayDesc": "When hit by an all-target attack, restores [&HP] of the ally with the lowest [&HP] by [&Color_Cyan][V3:290401]%[-] of the target's Max. [&HP]"
   },
   {
     "ID": 2913,
@@ -4407,13 +4407,13 @@
     "SkillCutFlag": 0,
     "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "310101",
+    "BOList": "310101/310102",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Taimanin Art: Cannon[-]",
-    "DisplayDesc": "Shoots the bazooka to attack [&Common_Word_Skill_EnemyAll]."
+    "DisplayDesc": "Shoots the bazooka to attack [&Common_Word_Skill_EnemyAll].\nTargets hit are inflicted with [&Color_Cyan]([V3:310102]%)[-] [&Burn] at a [&Color_Cyan][R:310102]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:310102] turn(s)"
   },
   {
     "ID": 3102,
@@ -4459,7 +4459,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Meido Bazooka <Grenade>[-]",
-    "DisplayDesc": "After jumping into the air, fires a super-heated flame bullet toward the ground, attacking [&Common_Word_Skill_EnemyAll].\nWhen an enemy is defeated by this skill, inflicts [&Color_Cyan]([V3:310303]%)[-] [&Burn] to [&Common_Word_Skill_EnemyAll] at a [&Color_Cyan][R:310303]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:310303] turn(s)\nInflicts [&Color_Cyan]([V3:310301]%)[-] [&Burn] [&Common_Word_Skill_ActionBefore] to [&Common_Word_Skill_EnemyAll] at a [&Color_Cyan][R:310301]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:310301] turn(s)"
+    "DisplayDesc": "After jumping into the air, fires a super-heated flame bullet toward the ground, attacking [&Common_Word_Skill_EnemyAll].\nInflicts [&Color_Cyan]([V3:310301]%)[-] [&Burn] on [&Common_Word_Skill_EnemyAll] at a [&Color_Cyan][R:310301]%[-] chance [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ValueTurn]: [V2:310301] turn(s)\nWhen attacking an enemy with higher [&SPD] than the character, inflicts [&Color_Cyan]([V3:310303]%)[-] [&Burn] at a [&Color_Cyan][R:310303]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:310303] turn(s)"
   },
   {
     "ID": 3104,
@@ -5402,7 +5402,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Wind Art: Blazing Wind[-]",
-    "DisplayDesc": "Swings a fan continuously to send 5 gusts of wind that attacks [&Common_Word_Skill_EnemyAll].\nTargets hit are inflicted with [&Color_Cyan]([V3:370203]%)[-] [&HealRateDown] at a [&Color_Cyan][R:370203]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:370203] turn(s)\nIf the target is already inflicted with [&HealRateDown], every attack inflicts [&Color_Cyan]([V3:370202]%)[-] [&Bleeding] at a fixed chance of [&Color_Cyan][R:370202]%[-].\n[&Common_Word_Skill_ValueTurn]: [V2:370202] turn(s)"
+    "DisplayDesc": "Swings a fan continuously to send 5 gusts of wind toward [&Common_Word_Skill_EnemyAll].\nInflicts [&Color_Cyan]([V3:370201]%)[-] [&HealRateDown] on [&Common_Word_Skill_EnemyAll] at a [&Color_Cyan][R:370201]%[-] chance [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ValueTurn]: [V2:370201] turn(s)\nIf the target is already inflicted with [&HealRateDown], every attack inflicts [&Color_Cyan]([V3:370203]%)[-] [&Bleeding] at a fixed chance of [&Color_Cyan][R:370203]%[-].\n[&Common_Word_Skill_ValueTurn]: [V2:370203] turn(s)"
   },
   {
     "ID": 3703,
@@ -5425,7 +5425,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Wind Art: Rampaging Gust[-]",
-    "DisplayDesc": "Makes a large tornado and sends it toward [&Common_Word_Skill_EnemyAll].\nPerforms a [&Common_Word_Skill_ShieldPenetrate] attack.\nWhen defeating an enemy with this skill, fills [&Color_Cyan]([V3:370304]%)[-] of the [&Common_Word_Skill_TurnGauge] at a [&Color_Cyan][R:370304]%[-] chance for [&Common_Word_Skill_AllyAll].\nSteals the [&SpdUp] [&Buff] of [&Common_Word_Skill_EnemyAll] [&Common_Word_Skill_ActionBefore]."
+    "DisplayDesc": "Makes a large tornado and sends it toward [&Common_Word_Skill_EnemyAll].\nSteals the [&SpdUp] [&Buff] from [&Common_Word_Skill_EnemyAll] [&Common_Word_Skill_ActionBefore].\nPerforms a [&Common_Word_Skill_ShieldPenetrate] attack.\nGrants [&Color_Cyan]([V3:370304]%)[-] [&Strengthen] to [&Common_Word_Skill_AllyAll] [&Common_Word_Skill_ActionAfter].\n[&Common_Word_Skill_ValueTurn]: [V2:370304] turn(s)"
   },
   {
     "ID": 3704,
@@ -5444,11 +5444,11 @@
     "DmgBase": "",
     "BOList": "370401",
     "NeedEvolLv": 2,
-    "BOCondiCheck": "",
+    "BOCondiCheck": "370499",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Fan of the Storm[-]",
-    "DisplayDesc": "If the character has [&SpdUp], increases [&Common_Word_Skill_CriticalRate] by [&Color_Cyan][V3:370401]%[-] of their SPD."
+    "DisplayDesc": "Grants [&Color_Cyan]([V3:370401]%)[-] [&AllyProtection] to the ally with the highest [&ATK] at the end of the character's turn.\n[&Common_Word_Skill_ValueTurn]: [V2:370401] turn(s)"
   },
   {
     "ID": 3713,
@@ -5471,7 +5471,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_3701]> [&Tbl_UnitSkill_Name_3703]",
-    "DisplayDesc": "Makes a large tornado and sends it toward [&Common_Word_Skill_EnemyAll].\nPerforms a [&Common_Word_Skill_ShieldPenetrate] attack.\nWhen defeating an enemy with this skill, fills [&Color_Cyan]([V3:371304]%)[-] of the [&Common_Word_Skill_TurnGauge] at a [&Color_Cyan][R:371304]%[-] chance for [&Common_Word_Skill_AllyAll].\nSteals the [&SpdUp] [&Buff] of [&Common_Word_Skill_EnemyAll] [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ATKSPD]"
+    "DisplayDesc": "Makes a large tornado and sends it toward [&Common_Word_Skill_EnemyAll].\nSteals the [&SpdUp] [&Buff] from [&Common_Word_Skill_EnemyAll] [&Common_Word_Skill_ActionBefore].\n[&Common_Word_Skill_ATKSPD]\nPerforms a [&Common_Word_Skill_ShieldPenetrate] attack.\nIncreases the [&Common_Word_Skill_TurnGauge] of [&Common_Word_Skill_AllyAll] by [&Color_Cyan]([V3:371401]%)[-] at a fixed chance of [&Color_Cyan][R:371304]%[-] [&Common_Word_Skill_ActionAfter]."
   },
   {
     "ID": 3714,
@@ -5488,13 +5488,13 @@
     "SkillCutFlag": 0,
     "SkillLevel": "",
     "DmgBase": "",
-    "BOList": "371401",
+    "BOList": "371401/371402",
     "NeedEvolLv": 2,
-    "BOCondiCheck": "",
+    "BOCondiCheck": "371499",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_3702]> [&Tbl_UnitSkill_Name_3704]",
-    "DisplayDesc": "On every [&Common_Word_Skill_CriticalAttack], absorbs [&Color_Cyan]([V3:371401]%)[-] of the [&Common_Word_Skill_TurnGauge] at a [&Color_Cyan][R:371401]%[-] chance."
+    "DisplayDesc": "Grants [&Color_Cyan]([V3:371401]%)[-] [&AllyProtection] to the ally with the highest [&ATK] at the end of the character's turn.\n[&Common_Word_Skill_ValueTurn]: [V2:371401] turn(s)\nWhen attacking, absorbs the [&Common_Word_Skill_TurnGauge] of the target by [&Color_Cyan]([V3:371402]%)[-] at a [&Color_Cyan][R:371402]%[-] chance if the target is afflicted with [&HealRateDown]."
   },
   {
     "ID": 3800,
@@ -6230,7 +6230,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_4201]> [&Tbl_UnitSkill_Name_4203]",
-    "DisplayDesc": "Summons a Guardian that unleashes a powerful wave at the enemy, attacking [A:4213] times.\nRemoves all of the target's [&Buff]s [&Common_Word_Skill_ActionBefore].\nGrants [&Shield] equal to [&Color_Cyan][V3:421303]%[-] of the character's [&DEF] to an ally with the highest [&ATK] except self [&Common_Word_Skill_ActionAfter].\n[&Common_Word_Skill_ValueTurn]: [V2:421303] turn(s)\n[&Common_Word_Skill_ATKDEF]"
+    "DisplayDesc": "Summons a Guardian that unleashes a powerful wave at the enemy, attacking [A:4213] times.\nRemoves all of the target's [&Buff]s [&Common_Word_Skill_ActionBefore].\nGrants [&Shield] equal to [&Color_Cyan][V3:421303]%[-] of the character's [&DEF] to the ally with the highest [&ATK] except self [&Common_Word_Skill_ActionAfter].\n[&Common_Word_Skill_ValueTurn]: [V2:421303] turn(s)\n[&Common_Word_Skill_ATKDEF]"
   },
   {
     "ID": 4214,
@@ -8392,7 +8392,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]The Invincible Twins!![-]",
-    "DisplayDesc": "Yuphie grants Sophie a [&Color_Cyan]([V3:580201]%)[-] [&DefUp].\n[&Common_Word_Skill_ValueTurn]: [V2:580201] turn(s)\nAdditionally grants a [&Shield] equal to [&Color_Cyan][V3:580202]%[-] of Max. HP.\n[&Common_Word_Skill_ValueTurn]: [V2:580202] turn(s)\nWhen Yuphie's [&HP] is [&Color_Cyan]90%[-] or more, grants the same [&Buff] to an ally with the highest [&ATK]."
+    "DisplayDesc": "Yuphie grants Sophie a [&Color_Cyan]([V3:580201]%)[-] [&DefUp].\n[&Common_Word_Skill_ValueTurn]: [V2:580201] turn(s)\nAdditionally grants a [&Shield] equal to [&Color_Cyan][V3:580202]%[-] of Max. HP.\n[&Common_Word_Skill_ValueTurn]: [V2:580202] turn(s)\nWhen Yuphie's [&HP] is [&Color_Cyan]90%[-] or more, grants the same [&Buff] to the ally with the highest [&ATK]."
   },
   {
     "ID": 5803,
@@ -8438,7 +8438,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]The Playful Oni Sisters♪[-]",
-    "DisplayDesc": "On [&Common_Word_Skill_TurnStart], grants a [&Color_Cyan]([V3:580401]%)[-] [&HealTurn] to an ally with the lowest [&HP].\n[&Common_Word_Skill_ValueTurn]: [V2:580401] turn(s)"
+    "DisplayDesc": "On [&Common_Word_Skill_TurnStart], grants a [&Color_Cyan]([V3:580401]%)[-] [&HealTurn] to the ally with the lowest [&HP].\n[&Common_Word_Skill_ValueTurn]: [V2:580401] turn(s)"
   },
   {
     "ID": 5812,
@@ -8461,7 +8461,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_5801]> [&Tbl_UnitSkill_Name_5802]",
-    "DisplayDesc": "Yuphie grants Sophie a [&Color_Cyan]([V3:581201]%)[-] [&DefUp].\n[&Common_Word_Skill_ValueTurn]: [V2:581201] turn(s)\nAdditionally grants a [&Shield] equal to [&Color_Cyan][V3:581202]%[-] of Max. HP.\n[&Common_Word_Skill_ValueTurn]: [V2:581202] turn(s)\nGrants the same [&Buff] to an ally with the highest [&ATK]."
+    "DisplayDesc": "Yuphie grants Sophie a [&Color_Cyan]([V3:581201]%)[-] [&DefUp].\n[&Common_Word_Skill_ValueTurn]: [V2:581201] turn(s)\nAdditionally grants a [&Shield] equal to [&Color_Cyan][V3:581202]%[-] of Max. HP.\n[&Common_Word_Skill_ValueTurn]: [V2:581202] turn(s)\nGrants the same [&Buff] to the ally with the highest [&ATK]."
   },
   {
     "ID": 5814,
@@ -8484,7 +8484,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_5802]> [&Tbl_UnitSkill_Name_5804]",
-    "DisplayDesc": "On [&Common_Word_Skill_TurnStart], grants a [&Color_Cyan]([V3:581401]%)[-] [&AtkUp] to an ally with the highest [&ATK].\n[&Common_Word_Skill_ValueTurn]: [V2:581401] turn(s)"
+    "DisplayDesc": "On [&Common_Word_Skill_TurnStart], grants a [&Color_Cyan]([V3:581401]%)[-] [&AtkUp] to the ally with the highest [&ATK].\n[&Common_Word_Skill_ValueTurn]: [V2:581401] turn(s)"
   },
   {
     "ID": 5900,
@@ -8524,13 +8524,13 @@
     "SkillCutFlag": 0,
     "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "590101",
+    "BOList": "590101/590102",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Spider of Omen[-]",
-    "DisplayDesc": "Slashes all enemies with tentacles."
+    "DisplayDesc": "Slashes all enemies with tentacles.\nTargets hit are inflicted with [&Color_Cyan]([V3:590102]%)[-] [&Bleeding] at a [&Color_Cyan][R:590102]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:590102] turn(s)"
   },
   {
     "ID": 5902,
@@ -8616,13 +8616,13 @@
     "SkillCutFlag": 0,
     "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "591101/591102",
+    "BOList": "591101/591102/591103",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_5901]> [&Tbl_UnitSkill_Name_5901]",
-    "DisplayDesc": "Slashes all enemies with tentacles.\n[&Common_Word_Skill_CriticalRate] increases by [&Color_Cyan]([V3:591102]%)[-]."
+    "DisplayDesc": "Slashes all enemies with tentacles.\nTargets hit are inflicted with [&Color_Cyan]([V3:591103]%)[-] [&Bleeding] at a [&Color_Cyan][R:591103]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:591103] turn(s)\n[&Common_Word_Skill_CriticalRate] increases by [&Color_Cyan]([V3:591102]%)[-]."
   },
   {
     "ID": 5913,
@@ -12118,7 +12118,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Particle Weapon: Kamui[-]",
-    "DisplayDesc": "Raises the shield and gains [&Color_Cyan]([V3:860201]%)[-] [&Shield].\n[&Common_Word_Skill_ValueTurn]: [V2:860201] turn(s)\nGrants [&Color_Cyan]([V3:860202]%)[-] [&AllyProtection] to an ally with the lowest [&HP].\n[&Common_Word_Skill_ValueTurn]: [V2:860202] turn(s)"
+    "DisplayDesc": "Raises the shield and gains [&Color_Cyan]([V3:860201]%)[-] [&Shield].\n[&Common_Word_Skill_ValueTurn]: [V2:860201] turn(s)\nGrants [&Color_Cyan]([V3:860202]%)[-] [&AllyProtection] to the ally with the lowest [&HP].\n[&Common_Word_Skill_ValueTurn]: [V2:860202] turn(s)"
   },
   {
     "ID": 8603,
@@ -13446,13 +13446,13 @@
     "SkillCutFlag": 0,
     "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "990101",
+    "BOList": "990101/990102",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Fly Shot[-]",
-    "DisplayDesc": "Fires a shot at [&Common_Word_Skill_EnemyAll] to attack [A:9901] time(s)."
+    "DisplayDesc": "Fires a shot at a single enemy to attack [A:9901] time(s).\nWhen defeating an enemy with this skill, reduces the [&Common_Word_Skill_CoolTime] of [&Tbl_UnitSkill_Name_9904] by [V2:990102] turn(s)."
   },
   {
     "ID": 9902,
@@ -13515,13 +13515,13 @@
     "SkillCutFlag": 0,
     "SkillLevel": "",
     "DmgBase": "",
-    "BOList": "990401",
+    "BOList": "990401/990402",
     "NeedEvolLv": 2,
     "BOCondiCheck": "990499",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Silver Yaksha[-]",
-    "DisplayDesc": "On [&Common_Word_Skill_TurnStart], if the enemies have 3 or more Poison in total and at least 1 enemy is defeated, additionally uses [&Tbl_UnitSkill_Name_9901].\nWhen [&Poison] is inflicted on an enemy, additionally increases the duration of [&Poison] by [V2:990401] turn(s). [&Common_Word_Skill_CooltimeIgnore]"
+    "DisplayDesc": "When defeating an enemy during the character's turn, uses [&Tbl_UnitSkill_Name_9901] as an additional attack if [&Common_Word_Skill_EnemyAll] combined have 3 or more Poison.\nWhen [&Poison] is inflicted on an enemy, additionally increases the duration of [&Poison] by [V2:990401] turn(s). [&Common_Word_Skill_CooltimeIgnore]"
   },
   {
     "ID": 9913,
@@ -13567,7 +13567,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_9902]> [&Tbl_UnitSkill_Name_9904]",
-    "DisplayDesc": "On [&Common_Word_Skill_TurnStart], if the enemies have 3 or more Poison in total and at least 1 enemy is defeated, reduces the [&Tbl_UnitSkill_Name_9903]'s [&Common_Word_Skill_CoolTime] time by [V2:991401] turn(s).\nWhen [&Poison] is inflicted on an enemy, additionally increases the duration of the [&Poison] by [V2:990401] turn(s). [&Common_Word_Skill_CooltimeIgnore]"
+    "DisplayDesc": "When defeating an enemy during the character's turn, reduces the [&Tbl_UnitSkill_Name_9903]'s [&Common_Word_Skill_CoolTime] time by [V2:991401] turn(s) if [&Common_Word_Skill_EnemyAll] combined have 3 or more poisons.\nWhen [&Poison] is inflicted on an enemy, additionally increases the duration of [&Poison] by [V2:990401] turn(s).\n[&Common_Word_Skill_CooltimeIgnore]"
   },
   {
     "ID": 10001,
@@ -14326,7 +14326,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_10502]> [&Tbl_UnitSkill_Name_10504]",
-    "DisplayDesc": "If a [&Buff] is granted to the character before their turn ends, copies 2 of their [&Buff]s and grants them to an ally with the highest [&ATK] at the end of their turn."
+    "DisplayDesc": "If a [&Buff] is granted to the character before their turn ends, copies 2 of their [&Buff]s and grants them to the ally with the highest [&ATK] at the end of their turn."
   },
   {
     "ID": 10600,
@@ -22629,7 +22629,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Gosha's Interim Principal[-]",
-    "DisplayDesc": "When attacked, grants [&Color_Cyan]([V3:2370401]%)[-] [&Strengthen] to an ally with the lowest HP at a fixed [&Color_Cyan][R:2370401]%[-] chance.\n[&Common_Word_Skill_CooltimeIgnore]\n[&Common_Word_Skill_ValueTurn]: [V2:2370401] turn(s)\nAt the end of the turn, if the character has [&Shield], removes 1 random [&DeBuff] from an ally with the highest ATK at a fixed [&Color_Cyan][R:2370499]%[-] chance."
+    "DisplayDesc": "When attacked, grants [&Color_Cyan]([V3:2370401]%)[-] [&Strengthen] to an ally with the lowest HP at a fixed [&Color_Cyan][R:2370401]%[-] chance.\n[&Common_Word_Skill_CooltimeIgnore]\n[&Common_Word_Skill_ValueTurn]: [V2:2370401] turn(s)\nAt the end of the turn, if the character has [&Shield], removes 1 random [&DeBuff] from the ally with the highest ATK at a fixed [&Color_Cyan][R:2370499]%[-] chance."
   },
   {
     "ID": 23713,
@@ -23457,7 +23457,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]This is the Formula of Victory![-]",
-    "DisplayDesc": "Declare victory on a blackboard.\nInflicts [&BuffBlock] to [&Common_Word_Skill_EnemyAll] at a [&Color_Cyan][R:2430301]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:2430301] turn(s)\nGrants [&Color_Cyan]([V3:2430302]%)[-] [&SpdUp] to an ally with the highest [&ATK].\n[&Common_Word_Skill_ValueTurn]: [V2:2430302] turn(s)"
+    "DisplayDesc": "Declare victory on a blackboard.\nInflicts [&BuffBlock] to [&Common_Word_Skill_EnemyAll] at a [&Color_Cyan][R:2430301]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:2430301] turn(s)\nGrants [&Color_Cyan]([V3:2430302]%)[-] [&SpdUp] to the ally with the highest [&ATK].\n[&Common_Word_Skill_ValueTurn]: [V2:2430302] turn(s)"
   },
   {
     "ID": 24304,
@@ -23480,7 +23480,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Tokiko's Prediction[-]",
-    "DisplayDesc": "On [&Common_Word_Skill_RoundStart], inflicts [&Color_Cyan]([V3:2430402]%)[-] [&SpdDown] to an enemy with the fastest SPD.\n[&Common_Word_Skill_ValueTurn]: [V2:2430402] turn(s)\nAt the end of the character's turn, if 2 or more [&Color_Red][&Destruction][-]-type allies are deployed, fills the [&Common_Word_Skill_TurnGauge] of 2 [&Common_Word_Skill_Random] allies except for the character by [&Color_Cyan]([V3:2430401]%)[-]."
+    "DisplayDesc": "On [&Common_Word_Skill_RoundStart], inflicts [&Color_Cyan]([V3:2430402]%)[-] [&SpdDown] to the enemy with the fastest SPD.\n[&Common_Word_Skill_ValueTurn]: [V2:2430402] turn(s)\nAt the end of the character's turn, if 2 or more [&Color_Red][&Destruction][-]-type allies are deployed, fills the [&Common_Word_Skill_TurnGauge] of 2 [&Common_Word_Skill_Random] allies except for the character by [&Color_Cyan]([V3:2430401]%)[-]."
   },
   {
     "ID": 24312,
@@ -24265,6 +24265,29 @@
     "DisplayDesc": ""
   },
   {
+    "ID": 25000,
+    "Name": "Tbl_UnitSkill_Name_SPD",
+    "Desc": "Tbl_UnitSkill_Desc_Aura",
+    "SkillTypeDesc": "Tbl_SkillTypeDesc_0",
+    "Icon": "leader_spd",
+    "Turn": 0,
+    "SkillBtnType": -2,
+    "SkillAtkCnt": 0,
+    "SkillAddAtkCnt": 0,
+    "ChgTarFlag": 0,
+    "SkillCamType": 0,
+    "SkillCutFlag": 0,
+    "SkillLevel": "",
+    "DmgBase": "",
+    "BOList": "2500001",
+    "NeedEvolLv": 3,
+    "BOCondiCheck": "",
+    "TriggerKeyword": "",
+    "AuraInfo": "10,QUEST_ARENA_ALL,AllUnit,SpdRate",
+    "DisplayName": "[&Color_Orange][&SPD] Aura[-]",
+    "DisplayDesc": "Increase {3} of {2} allies by {0} in {1}"
+  },
+  {
     "ID": 25001,
     "Name": "Tbl_UnitSkill_Name_25001",
     "Desc": "Tbl_UnitSkill_Desc_25001",
@@ -24272,19 +24295,19 @@
     "Icon": "25001",
     "Turn": 0,
     "SkillBtnType": 0,
-    "SkillAtkCnt": 1,
+    "SkillAtkCnt": 3,
     "SkillAddAtkCnt": 0,
     "ChgTarFlag": 0,
     "SkillCamType": 0,
     "SkillCutFlag": 0,
-    "SkillLevel": "[D:10]/[P:10]/[D:10]/[P:10]/[D:10]",
+    "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
     "DmgBase": "[ATK]",
     "BOList": "2500101/2500102",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Blossom Moon Dance[-]",
     "DisplayDesc": ""
   },
   {
@@ -24302,12 +24325,12 @@
     "SkillCutFlag": 0,
     "SkillLevel": "[D:10]/[P:10]/[D:10]/[P:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "2500201/2500202/2500203",
+    "BOList": "2500201/2500202",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Spring Phantom Bubble[-]",
     "DisplayDesc": ""
   },
   {
@@ -24325,12 +24348,12 @@
     "SkillCutFlag": 2,
     "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "2500301/2500302/2500303/2500304",
+    "BOList": "2500301/2500302/2500303",
     "NeedEvolLv": 1,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Moonlit Water Flash[-]",
     "DisplayDesc": ""
   },
   {
@@ -24353,15 +24376,15 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Phantom New Year[-]",
     "DisplayDesc": ""
   },
   {
-    "ID": 25011,
-    "Name": "Tbl_UnitSkill_Name_25011",
-    "Desc": "Tbl_UnitSkill_Desc_25011",
-    "SkillTypeDesc": "Tbl_SkillTypeDesc_1",
-    "Icon": "25011",
+    "ID": 25012,
+    "Name": "Tbl_UnitSkill_Name_25012",
+    "Desc": "Tbl_UnitSkill_Desc_25012",
+    "SkillTypeDesc": "Tbl_SkillTypeDesc_2",
+    "Icon": "25012",
     "Turn": 0,
     "SkillBtnType": 0,
     "SkillAtkCnt": 1,
@@ -24371,20 +24394,20 @@
     "SkillCutFlag": 0,
     "SkillLevel": "[D:10]/[P:10]/[D:10]/[P:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "2501101",
+    "BOList": "2501201/2501202",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_25011",
-    "DisplayDesc": "Tbl_UnitSkill_Desc_25011"
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_25001]> [&Tbl_UnitSkill_Name_25002]",
+    "DisplayDesc": ""
   },
   {
-    "ID": 25012,
-    "Name": "Tbl_UnitSkill_Name_25012",
-    "Desc": "Tbl_UnitSkill_Desc_25012",
+    "ID": 25013,
+    "Name": "Tbl_UnitSkill_Name_25013",
+    "Desc": "Tbl_UnitSkill_Desc_25013",
     "SkillTypeDesc": "Tbl_SkillTypeDesc_2",
-    "Icon": "25012",
+    "Icon": "25013",
     "Turn": 3,
     "SkillBtnType": 0,
     "SkillAtkCnt": 1,
@@ -24394,13 +24417,36 @@
     "SkillCutFlag": 0,
     "SkillLevel": "[D:10]/[P:10]/[D:10]/[P:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "2501201",
-    "NeedEvolLv": 0,
+    "BOList": "2501301/2501302/2501303",
+    "NeedEvolLv": 1,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_25012",
-    "DisplayDesc": "Tbl_UnitSkill_Desc_25012"
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_25002]> [&Tbl_UnitSkill_Name_25003]",
+    "DisplayDesc": ""
+  },
+  {
+    "ID": 25100,
+    "Name": "Tbl_UnitSkill_Name_SPD",
+    "Desc": "Tbl_UnitSkill_Desc_Aura",
+    "SkillTypeDesc": "Tbl_SkillTypeDesc_0",
+    "Icon": "leader_spd",
+    "Turn": 0,
+    "SkillBtnType": -2,
+    "SkillAtkCnt": 0,
+    "SkillAddAtkCnt": 0,
+    "ChgTarFlag": 0,
+    "SkillCamType": 0,
+    "SkillCutFlag": 0,
+    "SkillLevel": "",
+    "DmgBase": "",
+    "BOList": "2510001",
+    "NeedEvolLv": 3,
+    "BOCondiCheck": "",
+    "TriggerKeyword": "",
+    "AuraInfo": "7.5,QUEST_ALL,Technique,SpdRate",
+    "DisplayName": "[&Color_Orange][&SPD] Aura[-]",
+    "DisplayDesc": "Increase {3} of {2} allies by {0} in {1}"
   },
   {
     "ID": 25101,
@@ -24410,19 +24456,19 @@
     "Icon": "25101",
     "Turn": 0,
     "SkillBtnType": 0,
-    "SkillAtkCnt": 5,
+    "SkillAtkCnt": 6,
     "SkillAddAtkCnt": 0,
     "ChgTarFlag": 0,
     "SkillCamType": 0,
     "SkillCutFlag": 0,
-    "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
+    "SkillLevel": "[P:10]/[D:10]/[P:10]/[D:10]/[P:10]",
     "DmgBase": "[ATK]",
     "BOList": "2510101/2510102",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]New Year's Fortune Lightning[-]",
     "DisplayDesc": ""
   },
   {
@@ -24438,14 +24484,14 @@
     "ChgTarFlag": 0,
     "SkillCamType": 0,
     "SkillCutFlag": 0,
-    "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
+    "SkillLevel": "[P:10]/[D:10]/[P:10]/[D:10]/[P:10]",
     "DmgBase": "[ATK]",
-    "BOList": "2510201",
+    "BOList": "2510201/2510202/2510203/2510204/2510205",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Best Wishes Lightning[-]",
     "DisplayDesc": ""
   },
   {
@@ -24461,14 +24507,14 @@
     "ChgTarFlag": 0,
     "SkillCamType": 0,
     "SkillCutFlag": 2,
-    "SkillLevel": "[B:10]/[B:10]/[B:10]/[B:10]/[B:10]",
-    "DmgBase": "",
-    "BOList": "2510301",
+    "SkillLevel": "[P:10]/[P:10]/[P:10]/[P:10]/[P:10]",
+    "DmgBase": "[ATK]",
+    "BOList": "2510301/2510302/2510303/2510304",
     "NeedEvolLv": 1,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]First Sunrise with You[-]",
     "DisplayDesc": ""
   },
   {
@@ -24486,59 +24532,82 @@
     "SkillCutFlag": 0,
     "SkillLevel": "",
     "DmgBase": "",
-    "BOList": "2510401",
+    "BOList": "2510401/2510402",
     "NeedEvolLv": 2,
-    "BOCondiCheck": "2510499",
-    "TriggerKeyword": "",
-    "AuraInfo": "",
-    "DisplayName": "",
-    "DisplayDesc": ""
-  },
-  {
-    "ID": 25111,
-    "Name": "Tbl_UnitSkill_Name_25111",
-    "Desc": "Tbl_UnitSkill_Desc_25111",
-    "SkillTypeDesc": "Tbl_SkillTypeDesc_1",
-    "Icon": "25111",
-    "Turn": 0,
-    "SkillBtnType": 0,
-    "SkillAtkCnt": 5,
-    "SkillAddAtkCnt": 0,
-    "ChgTarFlag": 0,
-    "SkillCamType": 0,
-    "SkillCutFlag": 0,
-    "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
-    "DmgBase": "[ATK]",
-    "BOList": "2511101",
-    "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_25111",
-    "DisplayDesc": "Tbl_UnitSkill_Desc_25111"
+    "DisplayName": "[&Color_Cyan]Lightning New Year[-]",
+    "DisplayDesc": ""
   },
   {
-    "ID": 25112,
-    "Name": "Tbl_UnitSkill_Name_25112",
-    "Desc": "Tbl_UnitSkill_Desc_25112",
-    "SkillTypeDesc": "Tbl_SkillTypeDesc_2",
-    "Icon": "25112",
+    "ID": 25113,
+    "Name": "Tbl_UnitSkill_Name_25113",
+    "Desc": "Tbl_UnitSkill_Desc_25113",
+    "SkillTypeDesc": "Tbl_SkillTypeDesc_5",
+    "Icon": "25113",
     "Turn": 5,
     "SkillBtnType": 0,
     "SkillAtkCnt": 1,
     "SkillAddAtkCnt": 0,
     "ChgTarFlag": 0,
     "SkillCamType": 0,
-    "SkillCutFlag": 0,
-    "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
+    "SkillCutFlag": 2,
+    "SkillLevel": "[P:10]/[P:10]/[P:10]/[P:10]/[P:10]",
     "DmgBase": "[ATK]",
-    "BOList": "2511201/2511202",
-    "NeedEvolLv": 0,
+    "BOList": "2511301/2511302/2511303/2511304",
+    "NeedEvolLv": 1,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_25112",
-    "DisplayDesc": "Tbl_UnitSkill_Desc_25112"
+    "DisplayName": "Tbl_UnitSkill_Name_25113",
+    "DisplayDesc": "Tbl_UnitSkill_Desc_25113"
+  },
+  {
+    "ID": 25114,
+    "Name": "Tbl_UnitSkill_Name_25114",
+    "Desc": "Tbl_UnitSkill_Desc_25114",
+    "SkillTypeDesc": "Tbl_SkillTypeDesc_4",
+    "Icon": "25114",
+    "Turn": 3,
+    "SkillBtnType": -1,
+    "SkillAtkCnt": 0,
+    "SkillAddAtkCnt": 0,
+    "ChgTarFlag": 0,
+    "SkillCamType": 0,
+    "SkillCutFlag": 0,
+    "SkillLevel": "",
+    "DmgBase": "",
+    "BOList": "2511401/2511402",
+    "NeedEvolLv": 2,
+    "BOCondiCheck": "",
+    "TriggerKeyword": "",
+    "AuraInfo": "",
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_25102]> [&Tbl_UnitSkill_Name_25104]",
+    "DisplayDesc": ""
+  },
+  {
+    "ID": 25200,
+    "Name": "Tbl_UnitSkill_Name_DEF",
+    "Desc": "Tbl_UnitSkill_Desc_Aura",
+    "SkillTypeDesc": "Tbl_SkillTypeDesc_0",
+    "Icon": "leader_def",
+    "Turn": 0,
+    "SkillBtnType": -2,
+    "SkillAtkCnt": 0,
+    "SkillAddAtkCnt": 0,
+    "ChgTarFlag": 0,
+    "SkillCamType": 0,
+    "SkillCutFlag": 0,
+    "SkillLevel": "",
+    "DmgBase": "",
+    "BOList": "2520001",
+    "NeedEvolLv": 3,
+    "BOCondiCheck": "",
+    "TriggerKeyword": "",
+    "AuraInfo": "15,QUEST_ALL,Destruction,DefRate",
+    "DisplayName": "[&Color_Orange][&DEF] Aura[-]",
+    "DisplayDesc": "Increase {3} of {2} allies by {0} in {1}"
   },
   {
     "ID": 25201,
@@ -24553,14 +24622,14 @@
     "ChgTarFlag": 0,
     "SkillCamType": 0,
     "SkillCutFlag": 0,
-    "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
-    "DmgBase": "[ATK]",
+    "SkillLevel": "[P:10]/[P:10]/[P:10]/[P:10]/[P:10]",
+    "DmgBase": "[DEF]",
     "BOList": "2520101/2520102",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]New Year's Flash[-]",
     "DisplayDesc": ""
   },
   {
@@ -24576,14 +24645,14 @@
     "ChgTarFlag": 0,
     "SkillCamType": 0,
     "SkillCutFlag": 0,
-    "SkillLevel": "[D:10]/[P:10]/[D:10]/[P:10]/[D:10]",
-    "DmgBase": "[ATK]",
-    "BOList": "2520201",
+    "SkillLevel": "[P:10]/[B:10]/[P:10]/[B:10]/[P:10]",
+    "DmgBase": "[DEF]",
+    "BOList": "2520201/2520202/2520203/2520204",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Steeling My Resolve[-]",
     "DisplayDesc": ""
   },
   {
@@ -24592,21 +24661,21 @@
     "Desc": "Tbl_UnitSkill_Desc_25203",
     "SkillTypeDesc": "Tbl_SkillTypeDesc_5",
     "Icon": "25203",
-    "Turn": 5,
+    "Turn": 6,
     "SkillBtnType": 0,
     "SkillAtkCnt": 1,
     "SkillAddAtkCnt": 0,
     "ChgTarFlag": 0,
     "SkillCamType": 0,
     "SkillCutFlag": 2,
-    "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
-    "DmgBase": "[ATK]",
-    "BOList": "2520301/2520302/2520303/2520304",
+    "SkillLevel": "[D:10]/[P:10]/[D:10]/[P:10]/[D:10]",
+    "DmgBase": "[DEF]",
+    "BOList": "2520301/2520302/2520303",
     "NeedEvolLv": 1,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Start the New Year in Defeat[-]",
     "DisplayDesc": ""
   },
   {
@@ -24615,7 +24684,7 @@
     "Desc": "Tbl_UnitSkill_Desc_25204",
     "SkillTypeDesc": "Tbl_SkillTypeDesc_4",
     "Icon": "25204",
-    "Turn": 0,
+    "Turn": 3,
     "SkillBtnType": -1,
     "SkillAtkCnt": 0,
     "SkillAddAtkCnt": 0,
@@ -24629,7 +24698,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Almighty New Year[-]",
     "DisplayDesc": ""
   },
   {
@@ -24645,15 +24714,15 @@
     "ChgTarFlag": 0,
     "SkillCamType": 0,
     "SkillCutFlag": 0,
-    "SkillLevel": "[D:10]/[P:10]/[D:10]/[P:10]/[D:10]",
-    "DmgBase": "[ATK]",
-    "BOList": "2521201",
+    "SkillLevel": "[P:10]/[B:10]/[P:10]/[B:10]/[P:10]",
+    "DmgBase": "[DEF]",
+    "BOList": "2521201/2521202/2521203/2521204",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_25212",
-    "DisplayDesc": "Tbl_UnitSkill_Desc_25212"
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_25201]> [&Tbl_UnitSkill_Name_25202]",
+    "DisplayDesc": ""
   },
   {
     "ID": 25214,
@@ -24661,7 +24730,7 @@
     "Desc": "Tbl_UnitSkill_Desc_25214",
     "SkillTypeDesc": "Tbl_SkillTypeDesc_4",
     "Icon": "25214",
-    "Turn": 0,
+    "Turn": 3,
     "SkillBtnType": -1,
     "SkillAtkCnt": 0,
     "SkillAddAtkCnt": 0,
@@ -24670,13 +24739,13 @@
     "SkillCutFlag": 0,
     "SkillLevel": "",
     "DmgBase": "",
-    "BOList": "2521401",
+    "BOList": "2521401/2521402",
     "NeedEvolLv": 2,
-    "BOCondiCheck": "",
+    "BOCondiCheck": "2521499",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_25214",
-    "DisplayDesc": "Tbl_UnitSkill_Desc_25214"
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_25202]> [&Tbl_UnitSkill_Name_25204]",
+    "DisplayDesc": ""
   },
   {
     "ID": 25300,
@@ -24791,7 +24860,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Almighty Bride[-]",
-    "DisplayDesc": "If [&Tbl_UnitSkill_Name_25303] is on [&Common_Word_Skill_CoolTime], gains additional effects.\nWhen using [&Tbl_UnitSkill_Name_25301], reduces the target's [&Common_Word_Skill_TurnGauge] an additional [&Color_Cyan]([V3:2530401]%)[-] at a [&Color_Cyan][R:2530401]%[-] chance.\nWhen using [&Tbl_UnitSkill_Name_25302], additionally grants [&Color_Cyan]([V3:2530402]%)[-] [&AtkUp] to an ally with the highest ATK.\n[&Common_Word_Skill_ValueTurn]: [V2:2530402] turn(s)"
+    "DisplayDesc": "If [&Tbl_UnitSkill_Name_25303] is on [&Common_Word_Skill_CoolTime], gains additional effects.\nWhen using [&Tbl_UnitSkill_Name_25301], reduces the target's [&Common_Word_Skill_TurnGauge] an additional [&Color_Cyan]([V3:2530401]%)[-] at a [&Color_Cyan][R:2530401]%[-] chance.\nWhen using [&Tbl_UnitSkill_Name_25302], additionally grants [&Color_Cyan]([V3:2530402]%)[-] [&AtkUp] to the ally with the highest ATK.\n[&Common_Word_Skill_ValueTurn]: [V2:2530402] turn(s)"
   },
   {
     "ID": 25312,
@@ -25435,7 +25504,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Tropical Dream Blossom[-]",
-    "DisplayDesc": "If there's an enemy afflicted with [&Confuse] at the end of each side's turn, grants [&Shield] equal to [&Color_Cyan][V3:2570401]%[-] of the character's Max. [&HP] to an ally with the lowest [&HP].\n[&Common_Word_Skill_ValueTurn]: [V2:2570401] turn(s)"
+    "DisplayDesc": "If there's an enemy afflicted with [&Confuse] at the end of each side's turn, grants [&Shield] equal to [&Color_Cyan][V3:2570401]%[-] of the character's Max. [&HP] to the ally with the lowest [&HP].\n[&Common_Word_Skill_ValueTurn]: [V2:2570401] turn(s)"
   },
   {
     "ID": 25713,
@@ -25481,7 +25550,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_25702]> [&Tbl_UnitSkill_Name_25704]",
-    "DisplayDesc": "If there's an enemy afflicted with [&Confuse] at the end of each side's turn, grants [&Shield] equal to [&Color_Cyan][V3:2571401]%[-] of the character's Max. [&HP] to an ally with the highest [&ATK].\n[&Common_Word_Skill_ValueTurn]: [V2:2571401] turn(s)"
+    "DisplayDesc": "If there's an enemy afflicted with [&Confuse] at the end of each side's turn, grants [&Shield] equal to [&Color_Cyan][V3:2571401]%[-] of the character's Max. [&HP] to the ally with the highest [&ATK].\n[&Common_Word_Skill_ValueTurn]: [V2:2571401] turn(s)"
   },
   {
     "ID": 25800,
@@ -26347,7 +26416,7 @@
     "ChgTarFlag": 0,
     "SkillCamType": 0,
     "SkillCutFlag": 0,
-    "SkillLevel": "[D:10]/[P:10]/[D:10]/[P:10]/[D:10]",
+    "SkillLevel": "[D:10]/[B:10]/[D:10]/[B:10]/[D:10]",
     "DmgBase": "[ATK]",
     "BOList": "2630201/2630202/2630203",
     "NeedEvolLv": 0,
@@ -26970,13 +27039,13 @@
     "SkillCutFlag": 0,
     "SkillLevel": "[D:10]/[P:10]/[D:10]/[P:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "2680101/2680102/2680103",
+    "BOList": "2680101/2680102",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Blaze Slash[-]",
-    "DisplayDesc": "Leaps toward the enemy and slashes vertically.\nTarget hit is inflicted with [&Color_Cyan]([V3:2680102]%)[-] [&Burn] at a [&Color_Cyan][R:2680102]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:2680102] turn(s)\nWhen attacking an enemy afflicted with [&Burn], [&Common_Word_Skill_Damage] increases by [&Color_Cyan]([V3:2680103]%)[-]."
+    "DisplayDesc": "Leaps toward the enemy and slashes vertically.\nTarget hit is inflicted with [&Color_Cyan]([V3:2680102]%)[-] [&Burn] at a [&Color_Cyan][R:2680102]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:2680102] turn(s)"
   },
   {
     "ID": 26802,
@@ -26993,13 +27062,13 @@
     "SkillCutFlag": 0,
     "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "2680201/2680202/2680203",
+    "BOList": "2680201/2680202/2680203/2680204",
     "NeedEvolLv": 0,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Blaze Trail[-]",
-    "DisplayDesc": "Approaches the enemy and slashes fiercely [A:26802] time(s).\nInflicts [&Color_Cyan]([V3:2680202]%)[-] [&Burn] at a [&Color_Cyan][R:2680202]%[-] chance on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:2680202] turn(s)\nIf [&Burn] was inflicted on the target, removes [V3:2680203] [&Common_Word_Skill_Random] [&Buff](s) from the target [&Common_Word_Skill_ActionAfter]."
+    "DisplayDesc": "Approaches the enemy and slashes fiercely [A:26802] time(s).\nTarget hit is inflicted with [&Color_Cyan]([V3:2680202]%)[-] [&BurnDmg] at a [&Color_Cyan][R:2680202]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:2680202] turn(s)\nIf the target has a [&Buff], inflicts [&Color_Cyan]([V3:2680203]%)[-] [&Burn] at a [&Color_Cyan][R:2680203]%[-] chance on the [&Common_Word_Skill_ActionLast]. \n[&Common_Word_Skill_ValueTurn]: [V2:2680203] turn(s)\nIf [&Burn] was inflicted on the target, removes [V3:2680204] [&Common_Word_Skill_Random] [&Buff](s) from the target [&Common_Word_Skill_ActionAfter]."
   },
   {
     "ID": 26803,
@@ -27016,13 +27085,13 @@
     "SkillCutFlag": 2,
     "SkillLevel": "[D:10]/[D:10]/[D:10]/[D:10]/[D:10]",
     "DmgBase": "[ATK]",
-    "BOList": "2680301/2680302/2680303/2680304/2680305/2680306",
+    "BOList": "2680301/2680302/2680303/2680304/2680305",
     "NeedEvolLv": 1,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Ignite Divide[-]",
-    "DisplayDesc": "Sends a path of fire toward the enemy to deal damage.\n[&Common_Word_Skill_Damage] increases by [&Color_Cyan][V3:2680302]%[-] for each [&Burn] the enemy has.\nStacks up to 5 time(s).\nPerforms a ([&Color_Cyan][V3:2680303]%[-]/[&Color_Cyan][V3:2680304]%[-]/[&Color_Cyan][V3:2680305]%[-]/[&Color_Cyan][V3:2680306]%[-]) [&Common_Word_Skill_DmgDrainHp] attack, depending on the number of enemies afflicted with [&Burn] (1/2/3/4)."
+    "DisplayDesc": "Sends a path of fire toward the enemy to deal damage.\nIf [&Common_Word_Skill_EnemyAll] have 3 or more [&Burn]s in total, performs 1/2/3 [&Common_Word_Skill_DmgDrainHp] attack(s) at 3/4/5 [&Burn] stacks respectively.\nEach [&Common_Word_Skill_DmgDrainHp] attack applies a [&Color_Cyan]([V3:2680302]%)[-] Life Steal effect.\nWhen defeating an enemy with this skill, resets the [&Common_Word_Skill_CoolTime] of [&Tbl_UnitSkill_Name_26802]."
   },
   {
     "ID": 26804,
@@ -27030,7 +27099,7 @@
     "Desc": "Tbl_UnitSkill_Desc_26804",
     "SkillTypeDesc": "Tbl_SkillTypeDesc_4",
     "Icon": "26804",
-    "Turn": 3,
+    "Turn": 0,
     "SkillBtnType": -1,
     "SkillAtkCnt": 0,
     "SkillAddAtkCnt": 0,
@@ -27039,13 +27108,13 @@
     "SkillCutFlag": 0,
     "SkillLevel": "",
     "DmgBase": "",
-    "BOList": "2680401/2680402/2680403",
+    "BOList": "2680401/2680402",
     "NeedEvolLv": 2,
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Fire God Taimanin[-]",
-    "DisplayDesc": "Additionally inflicts 1 more [&Burn] to the enemy if the character successfully inflicted [&Burn] to them.\nWhen attacking an enemy afflicted with [&Burn], increases the target's [&Burn] duration by [V2:2680401] turn(s).\nWhen attacking an enemy afflicted with [&Burn], inflicts [&Color_Cyan]([V3:2680402]%)[-] [&HealRateDown] at a [&Color_Cyan][R:2680402]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:2680402] turn(s)\nUpon successfully inflicting [&Burn] to an enemy through an attack, inflicts [&Color_Cyan]([V3:2680403]%)[-] [&Burn] at a [&Color_Cyan][R:2680403]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:2680403] turn(s)"
+    "DisplayDesc": "[&Common_Word_Skill_Damage] increases by [&Color_Cyan][V3:2680401]%[-] for each [&Burn] the enemy has.\nStacks up to 5.\nWhen attacking an enemy afflicted with [&Burn], increases the target's [&Burn] duration by [V2:2680402] turn(s) at a [&Color_Cyan][R:2680402]%[-] chance."
   },
   {
     "ID": 26812,
@@ -27068,7 +27137,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_26801]>[&Color_Cyan]Blaze Trail[-]",
-    "DisplayDesc": "Approaches the enemy and slashes fiercely [A:26812] time(s).\nIf the target is not afflicted with [&Burn], inflicts [&Color_Cyan]([V3:2681202]%)[-] [&BurnDmg] at a [&Color_Cyan][R:2681202]%[-] chance on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:2681202] turn(s)\nIf the target is afflicted with [&Burn], inflicts additional [&Color_Cyan]([V3:2681203]%)[-] [&Burn] at a [&Color_Cyan][R:2681203]%[-] chance on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:2681203] turn(s)\nIf [&Burn] was inflicted on the target, removes [V3:2681204] [&Common_Word_Skill_Random] [&Buff](s) from the target [&Common_Word_Skill_ActionAfter]."
+    "DisplayDesc": "Approaches the enemy and slashes fiercely [A:26812] time(s).\nEach attack inflicts [&Color_Cyan]([V3:2681202]%)[-] [&Burn] at a [&Color_Cyan][R:2681202]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:2681202] turn(s)\nIf the target has a [&Buff], inflicts additional [&Color_Cyan]([V3:2681203]%)[-] [&Burn] at a [&Color_Cyan][R:2681203]%[-] chance on the [&Common_Word_Skill_ActionLast].\n[&Common_Word_Skill_ValueTurn]: [V2:2681203] turn(s)\nIf [&Burn] was inflicted on the target, removes [V3:2681204] [&Common_Word_Skill_Random] [&Buff](s) from the target [&Common_Word_Skill_ActionAfter]."
   },
   {
     "ID": 26814,
@@ -27076,7 +27145,7 @@
     "Desc": "Tbl_UnitSkill_Desc_26814",
     "SkillTypeDesc": "Tbl_SkillTypeDesc_4",
     "Icon": "26814",
-    "Turn": 3,
+    "Turn": 0,
     "SkillBtnType": -1,
     "SkillAtkCnt": 0,
     "SkillAddAtkCnt": 0,
@@ -27091,7 +27160,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "<[&Tbl_UnitWeapon_Name_26802]>[&Color_Cyan]Fire God Taimanin[-]",
-    "DisplayDesc": "Additionally inflicts [&Color_Cyan]([V3:2680102]%)[-] [&Burn] to the enemy at a [&Color_Cyan][R:2680102]%[-] chance if the character successfully inflicted [&Burn] to them .\n[&Common_Word_Skill_ValueTurn]: [V2:2680102] turn(s) \nWhen hit by an enemy afflicted with [&Burn], reduces [&Common_Word_Skill_Damage] taken by [&Color_Cyan]([V3:2681402]%)[-] for each [&Burn] the enemy has.\nStacks up to 5 time(s)."
+    "DisplayDesc": "[&Common_Word_Skill_Damage] increases by [&Color_Cyan][V3:2681401]%[-] for each [&Burn] the enemy has.\nStacks up to 5.\nWhen attacking an enemy afflicted with [&Burn], inflicts [&Color_Cyan]([V3:2681402]%)[-] [&HealRateDown] at a [&Color_Cyan][R:2681402]%[-] chance.\n[&Common_Word_Skill_ValueTurn]: [V2:2681402] turn(s)"
   },
   {
     "ID": 26900,
@@ -31092,7 +31161,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Twin Heaven Thunderflash[-]",
     "DisplayDesc": ""
   },
   {
@@ -31115,7 +31184,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Lightning Flurry[-]",
     "DisplayDesc": ""
   },
   {
@@ -31138,7 +31207,7 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]Thunderclap Domain[-]",
     "DisplayDesc": ""
   },
   {
@@ -31161,7 +31230,7 @@
     "BOCondiCheck": "3130499",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "",
+    "DisplayName": "[&Color_Cyan]The Taimanin Who Leapt Through Time[-]",
     "DisplayDesc": ""
   },
   {
@@ -31184,8 +31253,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_31312",
-    "DisplayDesc": "Tbl_UnitSkill_Desc_31312"
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_31301]> [&Tbl_UnitSkill_Name_31302]",
+    "DisplayDesc": ""
   },
   {
     "ID": 31313,
@@ -31207,8 +31276,8 @@
     "BOCondiCheck": "",
     "TriggerKeyword": "",
     "AuraInfo": "",
-    "DisplayName": "Tbl_UnitSkill_Name_31313",
-    "DisplayDesc": "Tbl_UnitSkill_Desc_31313"
+    "DisplayName": "<[&Tbl_UnitWeapon_Name_31302]> [&Tbl_UnitSkill_Name_31303]",
+    "DisplayDesc": ""
   },
   {
     "ID": 31401,
@@ -35095,7 +35164,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Sentenced to Powerlessness[-]",
-    "DisplayDesc": "On [&Common_Word_Skill_TurnStart], reduces [&Common_Word_Skill_TurnGauge] of an enemy with the highest [&Common_Word_Skill_TurnGauge] by [&Color_Cyan]([V3:100160701]%)[-] at a [&Color_Cyan][R:100160701]%[-] chance."
+    "DisplayDesc": "On [&Common_Word_Skill_TurnStart], reduces [&Common_Word_Skill_TurnGauge] of the enemy with the highest [&Common_Word_Skill_TurnGauge] by [&Color_Cyan]([V3:100160701]%)[-] at a [&Color_Cyan][R:100160701]%[-] chance."
   },
   {
     "ID": 1001611,
@@ -35769,7 +35838,7 @@
     "Name": "Tbl_UnitSkill_Name_1002111",
     "Desc": "Tbl_UnitSkill_Desc_1002111",
     "SkillTypeDesc": "Tbl_SkillTypeDesc_1",
-    "Icon": "1002102",
+    "Icon": "1002101",
     "Turn": 0,
     "SkillBtnType": 0,
     "SkillAtkCnt": 8,
@@ -35792,7 +35861,7 @@
     "Name": "Tbl_UnitSkill_Name_1002112",
     "Desc": "Tbl_UnitSkill_Desc_1002112",
     "SkillTypeDesc": "Tbl_SkillTypeDesc_3",
-    "Icon": "1002103",
+    "Icon": "1002102",
     "Turn": 3,
     "SkillBtnType": 0,
     "SkillAtkCnt": 1,
@@ -36452,7 +36521,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Banquet of Hellfire[-]",
-    "DisplayDesc": "[&Common_Word_Skill_Damage] increases by ([&Color_Cyan]10%[-]/[&Color_Cyan]25%[-]/[&Color_Cyan]50%[-]) for each [&Burn] the enemy has (3/4/5)."
+    "DisplayDesc": "[&Common_Word_Skill_Damage] increases by ([&Color_Cyan]10%[-]/[&Color_Cyan]25%[-]/[&Color_Cyan]50%[-]) based on the number of [&Burn]s the enemy has (3/4/5)."
   },
   {
     "ID": 1002706,
@@ -36751,7 +36820,7 @@
     "TriggerKeyword": "",
     "AuraInfo": "",
     "DisplayName": "[&Color_Cyan]Frigid Ice Wall[-]",
-    "DisplayDesc": "Gains [&Color_Cyan][V3:100290401][-] [&DmgBlockCount] at the end of the enemy's turn.\nThis effect ignores [&BuffBlock].\n[&Common_Word_Skill_ValueTurn]: [V2:100290401] turn(s)\n\n[Lv 40 Additional Effect]\nOn [&Common_Word_Skill_TurnStart], removes 1 [&Common_Word_Skill_Random] [&DeBuff] if there is an enemy afflicted with [&Frostbite]."
+    "DisplayDesc": "Gains [&Color_Cyan][V3:100290401][-] [&DmgBlockCount] at the end of the enemy's turn at a [&Color_Cyan][R:100290401]%[-] chance.\nThis effect ignores [&BuffBlock].\n[&Common_Word_Skill_ValueTurn]: [V2:100290401] turn(s)\n\n[Lv 40 Additional Effect]\nOn [&Common_Word_Skill_TurnStart], removes 1 [&Common_Word_Skill_Random] [&DeBuff] if there is an enemy afflicted with [&Frostbite]."
   },
   {
     "ID": 1002905,
