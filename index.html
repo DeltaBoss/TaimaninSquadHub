@@ -23,7 +23,6 @@
       <nav class="mainNav">
         <ul>
           <li v-for="(p, key) in pages" :key="key"><a :href="'#' + key" :class="{ active: page === key }">{{ p.label }}</a></li>
-          <li class="navSoon"><span>Team Builder</span></li>
           <li class="navSoon"><span>Stat Ranking</span></li>
         </ul>
       </nav>
@@ -1999,7 +1998,7 @@
         // Add a page: define its component above, add a <template> block, add one entry here
         const pages = {
           codex: { label: 'Unit Codex', component: UnitCodex },
-          //teambuilder: { label: 'Team Builder', component: TeamBuilder }
+          teambuilder: { label: 'Team Builder', component: TeamBuilder }
         }
 
         // Page key from the URL hash (#codex); unknown or empty hash falls back to the codex
