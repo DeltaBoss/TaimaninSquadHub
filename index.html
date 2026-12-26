@@ -1991,7 +1991,9 @@
         async function saveImage(selector, fileName) {
           const canvas = await html2canvas(document.querySelector(selector), {
             scale: 2,
-            backgroundColor: getComputedStyle(document.body).backgroundColor
+            backgroundColor: getComputedStyle(document.body).backgroundColor,
+            // html2canvas ignores font-stretch, so its copy of the page is laid out in the normal width it draws
+            onclone: (clonedPage) => clonedPage.querySelectorAll('.teamSlot .unitName, .coreStats').forEach(element => element.style.fontStretch = '100%')
           });
           const link = document.createElement('a');
           link.href = canvas.toDataURL('image/png');
