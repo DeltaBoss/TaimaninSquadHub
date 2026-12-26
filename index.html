@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TaimaninSquadHub</title>
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wdth,wght@0,62.5..100,100..900;1,62.5..100,100..900&display=swap">
@@ -80,15 +81,10 @@
       <div class="advancedFilters">
         <p>Advanced Filters (coming soon)</p>
       </div>
-      <div id="selectorField">
-        <div v-for="id in displayedUnits" :key="id" class="selectorElement" :class="['rarity-' + unitCache[id].rarity, { unitSelected: id === selectedUnit.id }]" @click="selectNewUnit(id)">
-          <img :src="'img/icons/' + unitCache[id].img + unitCache[id].iconSuffix + '.png'" :alt="unitCache[id].name" class="unitIcon" @error="handleImgError($event, unitCache[id], true)" /><br>
-          <span class="unitSelectorText">{{unitCache[id].name}}</span>
-        </div>
-      </div>
+      <unit-selector :units="displayedUnits" :selected-id="selectedUnit.id" @select="selectNewUnit"></unit-selector>
       <div class="unitDetail" :class="'rarity-' + selectedUnit.rarity">
         <div class="unitPortrait">
-          <img :src="'img/portraits/' + selectedUnit.img + selectedUnit.portraitSuffix + '.png'" alt="portrait" class="portraitImg" @error="handleImgError($event, selectedUnit, false)" />
+          <img :src="'img/portraits/' + selectedUnit.img + selectedUnit.portraitSuffix + '.png'" alt="portrait" class="portraitImg" @error="handlePortraitError" />
           <h2 class="unitName">{{selectedUnit.name}}</h2>
         </div>
         <div class="unitInfo">
@@ -197,52 +193,205 @@
     </div>
   </template>
 
+  <!-- Shared unit icon grid: used by the codex and the team builder overlay -->
+  <template id="unit-selector-tpl">
+    <div class="selectorField">
+      <div v-for="id in units" :key="id" class="selectorElement" :class="['rarity-' + unitCache[id].rarity, { unitSelected: id === selectedId }]" @click="$emit('select', id)">
+        <img :src="'img/icons/' + unitCache[id].img + unitCache[id].iconSuffix + '.png'" :alt="unitCache[id].name" class="unitIcon" @error="handleImgError($event, unitCache[id], true)" /><br>
+        <span class="unitSelectorText">{{unitCache[id].name}}</span>
+      </div>
+    </div>
+  </template>
+
   <template id="team-builder-tpl">
     <div id="TeamBuilder">
       <div class="teamSlots">
-        <div v-for="unitNumber in 4" :key="unitNumber" class="teamSlot">
-          <div class="teamPortrait">
-            <img src="img/portraits/fallback.png" :alt="'Unit ' + unitNumber + ' portrait'" class="teamPortraitImg" />
+        <div v-for="(unitId, slotIndex) in teamUnits" :key="slotIndex" class="teamSlot">
+          <div class="teamUnitHeader">
+            <div class="teamUnitTop">
+              <div class="teamUnitSide">
+                <!-- Role / type / trait icons; placeholders while the slot is empty -->
+                <template v-if="unitId !== null">
+                  <img :src="'img/role_' + ROLE_LOOKUP[unitCache[unitId].role]?.img + '.png'" :alt="ROLE_LOOKUP[unitCache[unitId].role]?.text" class="inlineIcon" />
+                  <img :src="'img/type_' + TYPE_LOOKUP[unitCache[unitId].type]?.img + '.png'" :alt="TYPE_LOOKUP[unitCache[unitId].type]?.text" class="inlineIcon" />
+                  <img :src="'img/' + TRAIT_LOOKUP[unitCache[unitId].trait]?.img + '.svg'" :alt="TRAIT_LOOKUP[unitCache[unitId].trait]?.text" class="inlineIcon" />
+                </template>
+                <template v-else>
+                  <img src="img/role_off.png" alt="Role" class="inlineIcon" />
+                  <img src="img/type_pow.png" alt="Type" class="inlineIcon" />
+                  <img src="img/sun.svg" alt="Trait" class="inlineIcon" />
+                </template>
+                <!-- Aura icon, first unit only: placeholder while empty, hidden if the unit has no aura -->
+                <template v-if="slotIndex === 0">
+                  <img v-if="unitId === null" src="img/aura_AtkRate.png" alt="Aura" class="teamAura" />
+                  <img v-else-if="unitCache[unitId].aura.value !== 0" :src="'img/aura_' + unitCache[unitId].aura.stat + '.png'" alt="Aura" class="teamAura" />
+                </template>
+                <!-- Selected weapon with its bonus stat above; click opens the weapon overlay -->
+                <span class="teamWeaponText">{{ teamWeapons[slotIndex] !== null ? '+' + unitCache[unitId].weapons.find(weap => weap.id === teamWeapons[slotIndex]).bonusStat : '-' }}</span>
+                <img v-if="teamWeapons[slotIndex] !== null" :src="'img/weapons/Weapon_' + teamWeapons[slotIndex] + '_l.png'" alt="Selected weapon" class="teamWeaponSlot" @click="openWeaponSelector(slotIndex)" />
+                <img v-else src="img/weapon_none.svg" alt="No weapon selected" class="teamWeaponSlot" @click="openWeaponSelector(slotIndex)" />
+              </div>
+              <div class="teamPortrait" @click="openSelector(slotIndex)">
+                <img v-if="unitId !== null" :src="'img/portraits/' + unitCache[unitId].img + unitCache[unitId].portraitSuffix + '.png'" :alt="unitCache[unitId].name" class="teamPortraitImg" @error="handleImgError($event, unitCache[unitId], false)" />
+                <img v-else src="img/portraits/fallback.png" :alt="'Unit ' + (slotIndex + 1) + ' portrait'" class="teamPortraitImg" />
+              </div>
+            </div>
+            <h2 class="unitName">{{ unitId !== null ? unitCache[unitId].name : 'Unit ' + (slotIndex + 1) }}</h2>
           </div>
           <div class="coreGrid">
             <div v-for="coreType in ['power', 'health', 'shield']" :key="coreType" class="coreRow">
               <ul class="coreStats coreStatsAlpha">
-                <li v-for="stat in 4" :key="stat"><span class="coreStatPips">++++</span><span>stat{{stat}}</span></li>
+                <li v-for="(substat, index) in cores[slotIndex].alpha[coreType].substats" :key="index"><span class="coreStatPips">{{ '+'.repeat(substat.level - 1) }}</span><span>{{ substat.stat || '-' }}</span></li>
               </ul>
-              <div class="coreSlot">
+              <div class="coreSlot" @click="openCoreSelector(slotIndex, 'alpha', coreType)">
                 <img :src="'img/cores/alpha_' + coreType + '.png'" :alt="'Alpha ' + coreType" class="coreImg" />
-                <div class="coreSubSlot"></div>
+                <div v-if="cores[slotIndex].alpha[coreType].set !== 'none'" class="coreSubSlot">
+                  <img :src="'img/cores/core_' + cores[slotIndex].alpha[coreType].set + '.png'" :alt="CORE_SETS[cores[slotIndex].alpha[coreType].set]" class="coreImg" />
+                </div>
               </div>
-              <div class="coreSlot">
+              <div class="coreSlot" @click="openCoreSelector(slotIndex, 'beta', coreType)">
                 <img :src="'img/cores/beta_' + coreType + '.png'" :alt="'Beta ' + coreType" class="coreImg" />
-                <div class="coreSubSlot"></div>
+                <div v-if="cores[slotIndex].beta[coreType].set !== 'none'" class="coreSubSlot">
+                  <img :src="'img/cores/core_' + cores[slotIndex].beta[coreType].set + '.png'" :alt="CORE_SETS[cores[slotIndex].beta[coreType].set]" class="coreImg" />
+                </div>
               </div>
               <ul class="coreStats">
-                <li v-for="stat in 4" :key="stat"><span>stat{{stat}}</span><span class="coreStatPips">++++</span></li>
+                <li v-for="(substat, index) in cores[slotIndex].beta[coreType].substats" :key="index"><span>{{ substat.stat || '-' }}</span><span class="coreStatPips">{{ '+'.repeat(substat.level - 1) }}</span></li>
               </ul>
             </div>
             <!-- Modules -->
             <div class="coreRow">
               <ul class="coreStats coreStatsAlpha">
-                <li v-for="stat in 4" :key="stat"><span class="coreStatPips">++++</span><span>stat{{stat}}</span></li>
+                <li v-for="(substat, index) in cores[slotIndex].alpha.module.substats" :key="index"><span class="coreStatPips">{{ '+'.repeat(substat.level - 1) }}</span><span>{{ substat.stat || '-' }}</span></li>
               </ul>
-              <div class="coreSlot">
+              <div class="coreSlot" @click="openCoreSelector(slotIndex, 'alpha', 'module')">
                 <img src="img/cores/alpha_module.png" alt="Alpha module" class="coreImg" />
+                <div v-if="cores[slotIndex].alpha.module.set !== 'none'" class="coreSubSlot">
+                  <img :src="'img/cores/core_' + cores[slotIndex].alpha.module.set + '.png'" :alt="CORE_SETS[cores[slotIndex].alpha.module.set]" class="coreImg" />
+                </div>
               </div>
-              <div class="coreSlot">
+              <div class="coreSlot" @click="openCoreSelector(slotIndex, 'beta', 'module')">
                 <img src="img/cores/beta_module.png" alt="Beta module" class="coreImg" />
+                <div v-if="cores[slotIndex].beta.module.set !== 'none'" class="coreSubSlot">
+                  <img :src="'img/cores/core_' + cores[slotIndex].beta.module.set + '.png'" :alt="CORE_SETS[cores[slotIndex].beta.module.set]" class="coreImg" />
+                </div>
               </div>
               <ul class="coreStats">
-                <li v-for="stat in 4" :key="stat"><span>stat{{stat}}</span><span class="coreStatPips">++++</span></li>
+                <li v-for="(substat, index) in cores[slotIndex].beta.module.substats" :key="index"><span>{{ substat.stat || '-' }}</span><span class="coreStatPips">{{ '+'.repeat(substat.level - 1) }}</span></li>
               </ul>
             </div>
           </div>
         </div>
       </div>
+      <div class="teamStatCalcs">Stat calcs coming soon...</div>
       <div class="teamActions">
-        <button class="btn">Import Team</button>
-        <button class="btn">Export Team</button>
-        <button class="btn">Save Team as Image</button>
+        <button class="btn" @click="importCode = ''; importFailed = false">Import Team</button>
+        <button class="btn" @click="exportTeam">Export Team</button>
+        <button class="btn" @click="imageOverlayOpen = true">Save image...</button>
+      </div>
+      <!-- Unit selection overlay: opened by clicking a portrait; backdrop click, ✕ or Esc closes it -->
+      <div v-if="activeSlot !== null" class="overlayBackdrop" @click.self="closeSelector">
+        <div class="overlayPanel" role="dialog" aria-modal="true" :aria-label="'Select unit ' + (activeSlot + 1)">
+          <div class="overlayHeader">
+            <span class="overlayTitle">Select unit {{ activeSlot + 1 }}</span>
+            <button class="btn" @click="closeSelector" aria-label="Close">✕</button>
+          </div>
+          <unit-selector :units="allUnitIds" :selected-id="teamUnits[activeSlot]" @select="assignUnit"></unit-selector>
+        </div>
+      </div>
+      <!-- Export overlay: shows the team code; closes like the unit overlay -->
+      <div v-if="teamCode !== null" class="overlayBackdrop" @click.self="teamCode = null">
+        <div class="overlayPanel codePanel" role="dialog" aria-modal="true" aria-label="Team code">
+          <div class="overlayHeader">
+            <span class="overlayTitle">Team code</span>
+            <button class="btn" @click="teamCode = null" aria-label="Close">✕</button>
+          </div>
+          <p class="teamCode">{{ teamCode }}</p>
+        </div>
+      </div>
+      <!-- Import overlay: asks for a team code; closes like the unit overlay -->
+      <div v-if="importCode !== null" class="overlayBackdrop" @click.self="importCode = null">
+        <div class="overlayPanel codePanel" role="dialog" aria-modal="true" aria-label="Import team">
+          <div class="overlayHeader">
+            <span class="overlayTitle">Import team</span>
+            <button class="btn" @click="importCode = null" aria-label="Close">✕</button>
+          </div>
+          <textarea v-model="importCode" class="importField" rows="5" placeholder="Paste a team code" aria-label="Team code" @input="importFailed = false"></textarea>
+          <p v-if="importFailed" class="importError" role="alert">This team code is invalid or from a different version of the site.</p>
+          <button class="btn importSubmit" @click="importTeam">Import</button>
+        </div>
+      </div>
+      <!-- Image overlay: each button downloads an image of the team or one unit; closes like the unit overlay -->
+      <div v-if="imageOverlayOpen" class="overlayBackdrop" @click.self="imageOverlayOpen = false">
+        <div class="overlayPanel codePanel" role="dialog" aria-modal="true" aria-label="Save image">
+          <div class="overlayHeader">
+            <span class="overlayTitle">Save image</span>
+            <button class="btn" @click="imageOverlayOpen = false" aria-label="Close">✕</button>
+          </div>
+          <div class="teamActions">
+            <button class="btn" @click="saveImage('.teamSlots', 'team')">Team</button>
+            <button v-for="unitNumber in teamUnits.length" :key="unitNumber" class="btn" @click="saveImage('.teamSlot:nth-child(' + unitNumber + ')', 'unit-' + unitNumber)">Unit {{ unitNumber }}</button>
+          </div>
+        </div>
+      </div>
+      <!-- Weapon overlay: opened by clicking a weapon slot; closes like the unit overlay -->
+      <div v-if="activeWeaponSlot !== null" class="overlayBackdrop" @click.self="closeWeaponSelector">
+        <div class="overlayPanel weaponPanel" role="dialog" aria-modal="true" :aria-label="'Select weapon for unit ' + (activeWeaponSlot + 1)">
+          <div class="overlayHeader">
+            <span class="overlayTitle">Select weapon for unit {{ activeWeaponSlot + 1 }}</span>
+            <button class="btn" @click="closeWeaponSelector" aria-label="Close">✕</button>
+          </div>
+          <div>
+            <div class="weaponRow" :class="{ unitSelected: teamWeapons[activeWeaponSlot] === null }" @click="assignWeapon(null)">
+              <img src="img/weapon_none.svg" alt="" class="weapImg" />
+              <span>No weapon</span>
+            </div>
+            <!-- An empty slot or a unit without weapons only gets the row above -->
+            <div v-for="weap in unitCache[teamUnits[activeWeaponSlot]]?.weapons" :key="weap.id" class="weaponRow" :class="{ unitSelected: teamWeapons[activeWeaponSlot] === weap.id }" @click="assignWeapon(weap.id)">
+              <img :src="'img/weapons/Weapon_' + weap.id + '_l.png'" alt="" class="weapImg" />
+              <span>{{ weap.name }}</span>
+              <span class="weaponBonus">+{{ weap.bonusValue }}% {{ weap.bonusStat }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Core overlay: opened by clicking a core or module; closes like the unit overlay -->
+      <div v-if="activeCore !== null" class="overlayBackdrop" @click.self="closeCoreSelector">
+        <div class="overlayPanel corePanel" role="dialog" aria-modal="true" :aria-label="activeCore.title">
+          <div class="overlayHeader">
+            <span class="overlayTitle">{{ activeCore.title }}</span>
+            <button class="btn" @click="closeCoreSelector" aria-label="Close">✕</button>
+          </div>
+          <div class="coreEditor">
+            <div class="coreSets">
+              <p class="coreEditorLabel">Set</p>
+              <div class="coreSetGrid">
+                <div v-for="(label, set) in activeCore.sets" :key="set" class="selectorElement" :class="{ unitSelected: set === activeCore.set }" @click="activeCore.set = set">
+                  <div v-if="set === 'none'" class="coreSetImg"></div>
+                  <img v-else :src="'img/cores/core_' + set + '.png'" :alt="label" class="coreSetImg" />
+                  <span class="unitSelectorText">{{ label }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="coreSubstats">
+              <p class="coreEditorLabel">Substats</p>
+              <div v-for="(substat, index) in activeCore.substats" :key="index" class="substatRow">
+                <span>{{ index + 1 }})</span>
+                <select v-model="substat.stat" class="substatSelect" :aria-label="'Substat ' + (index + 1)">
+                  <option v-for="stat in CORE_SUBSTATS" :key="stat">{{ stat }}</option>
+                </select>
+                <button class="btn" @click="substat.level++" :disabled="coreLevelSum >= 4" aria-label="Increase">+</button>
+                <span class="substatLevel">{{ substat.level }}/5</span>
+                <button class="btn" @click="substat.level--" :disabled="substat.level === 1" aria-label="Decrease">-</button>
+                <!-- Static placeholder -->
+                <span class="substatRange">x.x% - y.y%</span>
+              </div>
+              <div class="substatRow">
+                <span class="substatLevel substatSum">{{ coreLevelSum }}/4</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </template>
@@ -1341,7 +1490,7 @@
             ...standardWeapon,
             id:weapon.ID,
             unitTarget:weapon.UnitID,
-            name:weapon.DisplayName,
+            name:cleanString(weapon.DisplayName),
             icon:weapon.Icon ?? "",
             skillId:weapon.SkillID,
             skill:skillJsonToObj(skillData[weapon.SkillID], weapon.SkillID, stringData),
@@ -1370,9 +1519,42 @@
     // Started once at page load; every page waits on this promise instead of calling loadData() itself
     const dataLoaded = loadData()
 
+    // Image fallback: tries the next suffix on each failed load, remembers it in unitCache, ends on fallback.png
+    function handleImgError(event, unitObj, isIcon) {
+      const suffixOrder = ['', '_4', '_3', '_2', '_1', '_0'];
+      const cachedUnit = unitCache[unitObj.id];
+      const currentSuffix = (isIcon ? unitObj.iconSuffix : unitObj.portraitSuffix) ?? suffixOrder[0];
+      const nextIndex = suffixOrder.indexOf(currentSuffix) + 1;
+
+      if (nextIndex < suffixOrder.length) {
+        if(isIcon) {
+          cachedUnit.iconSuffix = suffixOrder[nextIndex];
+          event.target.src = `img/icons/${cachedUnit.img}${cachedUnit.iconSuffix}.png`;
+        } else {
+          cachedUnit.portraitSuffix = suffixOrder[nextIndex];
+          event.target.src = `img/portraits/${cachedUnit.img}${cachedUnit.portraitSuffix}.png`;
+        }
+      } else {
+        event.target.onerror = null;
+        event.target.src = isIcon ? "img/icons/fallback.png" : "img/portraits/fallback.png"; // fallback
+      }
+    }
+
+    // ==== Shared component: unit icon grid ====
+    // Shows the given unit ids, highlights selectedId and emits 'select' with the clicked id
+    const UnitSelector = {
+      template: '#unit-selector-tpl',
+      props: { units: Array, selectedId: Number },
+      emits: ['select'],
+      setup() {
+        return { unitCache, handleImgError }
+      }
+    }
+
     // ==== Page: Unit Codex ====
     const UnitCodex = {
       template: '#unit-codex-tpl',
+      components: { UnitSelector },
       setup() {
         const typeLookup = computed(() => TYPE_LOOKUP[selectedUnit.type] ?? DEFAULT_TYPE)
         const roleLookup = computed(() => ROLE_LOOKUP[selectedUnit.role] ?? DEFAULT_ROLE)
@@ -1413,25 +1595,10 @@
         })
 
 
-        function handleImgError(event, unitObj, isIcon) {
-          const suffixOrder = ['', '_4', '_3', '_2', '_1', '_0'];
-          const unitId = unitObj.id;
-          const currentSuffix = (isIcon ? unitObj.iconSuffix : unitObj.portraitSuffix) ?? suffixOrder[0];
-          const nextIndex = suffixOrder.indexOf(currentSuffix) + 1;
-
-          if (nextIndex < suffixOrder.length) {
-            if(isIcon) {
-              unitCache[unitId].iconSuffix = suffixOrder[nextIndex];
-              event.target.src = `img/icons/${unitObj.img}${unitObj.iconSuffix}.png`;
-            } else {
-              unitCache[unitObj.id].portraitSuffix = suffixOrder[nextIndex];
-              selectedUnit.portraitSuffix = suffixOrder[nextIndex];
-              event.target.src = `img/portraits/${unitObj.img}${unitObj.portraitSuffix}.png`;
-            }
-          } else {
-            event.target.onerror = null;
-            event.target.src = isIcon ? "img/icons/fallback.png" : "img/portraits/fallback.png"; // fallback
-          }
+        // selectedUnit is a copy of the cache entry, so keep its suffix in step with the shared fallback
+        function handlePortraitError(event) {
+          handleImgError(event, selectedUnit, false);
+          selectedUnit.portraitSuffix = unitCache[selectedUnit.id].portraitSuffix;
         }
 
         const simpleFilters = {
@@ -1610,14 +1777,220 @@
           toggleDisplayOrder()
         })
 
-        return { sortingIsAZ, showUnreleased, toggleUnreleased, searchQuery, onSearchInput, shownDescriptions, toggleDescription,simpleFilterStates, toggleSimpleFilter, toggleDisplayOrder, typeLookup, roleLookup, traitLookup, rarityLookup,  SKILL_LOOKUP, selectedUnit, displayedUnits, loadingStatus, unitCache, handleImgError, selectNewUnit, exportUnitCache }
+        return { sortingIsAZ, showUnreleased, toggleUnreleased, searchQuery, onSearchInput, shownDescriptions, toggleDescription,simpleFilterStates, toggleSimpleFilter, toggleDisplayOrder, typeLookup, roleLookup, traitLookup, rarityLookup,  SKILL_LOOKUP, selectedUnit, displayedUnits, loadingStatus, unitCache, handlePortraitError, selectNewUnit, exportUnitCache }
       }
     }
 
     // ==== Page: Team Builder ====
-    // Layout only for now; no state or behaviour yet
+    // Core sets: key is the file name in img/cores/core_<key>.png, except "none", which has no image
+    const CORE_SETS = {
+      none: 'None',
+      attack: 'Attack',
+      health: 'Health',
+      shield: 'Defense',
+      speed: 'Speed',
+      critrate: 'Crit Rate',
+      critdmg: 'Crit Damage',
+      critres: 'Crit Resistance',
+      accuracy: 'Accuracy',
+      evasion: 'Evasion',
+      atkbuff: 'Attack Buff',
+      defbuff: 'Defense Buff',
+      critratebuff: 'Crit Rate Buff',
+      critdmgbuff: 'Crit Damage Buff',
+      critresbuff: 'Crit Resistance Buff',
+      accbuff: 'Accuracy Buff',
+      evabuff: 'Evasion Buff',
+      balanced: 'Balanced',
+      regen: 'Regeneration',
+      inflictdebuff: 'Inflict Debuff',
+      resistdebuff: 'Resist Debuff'
+    }
+    // Modules only come in these sets
+    const MODULE_SETS = { none: CORE_SETS.none, attack: CORE_SETS.attack, health: CORE_SETS.health, shield: CORE_SETS.shield }
+    const CORE_SUBSTATS = ['HP', 'ATK', 'DEF', 'CRATE', 'CDMG', 'CRES', 'ACC', 'EVA', 'SPD']
+
+    // Team codes store positions in CORE_SETS, MODULE_SETS and CORE_SUBSTATS.
+    // Any change to those lists makes older codes unreadable, so raise the version (first symbol of the code) with it
+    const TEAM_CODE_VERSION = '1'
+    // Number of values the code has room for; export and import must use the same
+    const TEAM_CODE_UNITS = 100000   // unit ids 0-99999, 0 = no unit
+    const TEAM_CODE_WEAPONS = 8      // no weapon + 7 weapons per unit
+    const BASE64_SYMBOLS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+    // All 70 ways to spread up to 4 upgrades over 4 substats: "0000", "0001", ...
+    const LEVEL_COMBOS = Array.from({ length: 625 }, (_, i) => i.toString(5).padStart(4, '0'))
+      .filter(combo => [...combo].reduce((sum, digit) => sum + Number(digit), 0) <= 4)
+
     const TeamBuilder = {
-      template: '#team-builder-tpl'
+      template: '#team-builder-tpl',
+      components: { UnitSelector },
+      setup() {
+        const teamUnits = reactive([null, null, null, null])  // unit id per slot, null = empty
+        const activeSlot = ref(null)                           // slot the overlay is picking for, null = closed
+        const allUnitIds = reactive([])                        // released units, A-Z
+
+        function openSelector(slotIndex) { activeSlot.value = slotIndex; }
+        function closeSelector() { activeSlot.value = null; }
+        function assignUnit(id) {
+          // Weapons belong to one unit, so a different unit starts without one
+          if(teamUnits[activeSlot.value] !== id) teamWeapons[activeSlot.value] = null;
+          teamUnits[activeSlot.value] = id;
+          closeSelector();
+        }
+
+        const teamWeapons = reactive([null, null, null, null])  // weapon id per slot, null = no weapon
+        const activeWeaponSlot = ref(null)                       // slot the weapon overlay is picking for, null = closed
+
+        function openWeaponSelector(slotIndex) { activeWeaponSlot.value = slotIndex; }
+        function closeWeaponSelector() { activeWeaponSlot.value = null; }
+        function assignWeapon(id) {
+          teamWeapons[activeWeaponSlot.value] = id;
+          closeWeaponSelector();
+        }
+
+        // A core with nothing chosen yet; an empty stat shows as "-" on the page
+        // sets: the options its overlay offers
+        function createCore(title, sets = CORE_SETS) {
+          return { title, sets, set: 'none', substats: Array.from({ length: 4 }, () => ({ stat: "", level: 1 })) };
+        }
+        // Chosen set and substats per core: cores[slotIndex][side][coreType]
+        const cores = reactive(teamUnits.map(() => ({
+          alpha: {
+            power: createCore("Alpha Power Core"),
+            health: createCore("Alpha Health Core"),
+            shield: createCore("Alpha Shield Core"),
+            module: createCore("Alpha Module", MODULE_SETS)
+          },
+          beta: {
+            power: createCore("Beta Power Core"),
+            health: createCore("Beta Health Core"),
+            shield: createCore("Beta Shield Core"),
+            module: createCore("Beta Module", MODULE_SETS)
+          }
+        })))
+        const activeCore = ref(null)    // entry of cores the overlay is editing, null = closed
+        // Substats start at level 1; the 4 upgrades above that are shared between them, so one substat can reach 5
+        const coreLevelSum = computed(() => activeCore.value?.substats.reduce((sum, substat) => sum + substat.level - 1, 0) ?? 0)
+
+        function openCoreSelector(slotIndex, side, coreType) { activeCore.value = cores[slotIndex][side][coreType]; }
+        function closeCoreSelector() { activeCore.value = null; }
+
+        const teamCode = ref(null)      // code shown in the export overlay, null = closed
+
+        // Packs the whole team into one big number and writes that in base 64
+        function exportTeam() {
+          let number = 0n;
+          // Appends a value that has the given number of possible options (0 to options - 1)
+          const add = (value, options) => { number = number * BigInt(options) + BigInt(value); };
+
+          teamUnits.forEach((unitId, slotIndex) => {
+            add(unitId ?? 0, TEAM_CODE_UNITS);
+            // Position in the unit's weapon list, 0 = no weapon
+            add((unitCache[unitId]?.weapons.findIndex(weap => weap.id === teamWeapons[slotIndex]) ?? -1) + 1, TEAM_CODE_WEAPONS);
+            for(const side of ['alpha', 'beta']) {
+              for(const core of Object.values(cores[slotIndex][side])) {
+                const sets = Object.keys(core.sets);
+                add(sets.indexOf(core.set), sets.length);
+                for(const substat of core.substats) add(CORE_SUBSTATS.indexOf(substat.stat) + 1, CORE_SUBSTATS.length + 1);  // 0 = empty
+                add(LEVEL_COMBOS.indexOf(core.substats.map(substat => substat.level - 1).join('')), LEVEL_COMBOS.length);
+              }
+            }
+          });
+
+          let code = '';
+          while(number > 0n) {
+            code = BASE64_SYMBOLS[Number(number % 64n)] + code;
+            number /= 64n;
+          }
+          teamCode.value = TEAM_CODE_VERSION + code;
+        }
+
+        const importCode = ref(null)      // text in the import overlay, null = closed
+        const importFailed = ref(false)
+
+        // Reverse of exportTeam: the value added last comes out first, so everything is read back to front
+        async function importTeam() {
+          const code = importCode.value.replace(/\s/g, '');
+          await dataLoaded;  // units and weapons are checked against unitCache
+
+          // \w and - are exactly the symbols in BASE64_SYMBOLS
+          if(!code.startsWith(TEAM_CODE_VERSION) || !/^[\w-]+$/.test(code)) {
+            importFailed.value = true;
+            return;
+          }
+          let number = 0n;
+          for(const symbol of code.slice(TEAM_CODE_VERSION.length)) number = number * 64n + BigInt(BASE64_SYMBOLS.indexOf(symbol));
+          const take = (options) => {
+            const value = Number(number % BigInt(options));
+            number /= BigInt(options);
+            return value;
+          };
+
+          const slots = [];
+          for(let slotIndex = teamUnits.length - 1; slotIndex >= 0; slotIndex--) {
+            const slotCores = [];
+            for(const side of ['beta', 'alpha']) {
+              for(const core of Object.values(cores[slotIndex][side]).reverse()) {
+                const substats = [...LEVEL_COMBOS[take(LEVEL_COMBOS.length)]].map(digit => ({ stat: "", level: Number(digit) + 1 }));
+                for(let i = substats.length - 1; i >= 0; i--) substats[i].stat = CORE_SUBSTATS[take(CORE_SUBSTATS.length + 1) - 1] ?? "";  // 0 = empty
+                const sets = Object.keys(core.sets);
+                slotCores.push({ core, set: sets[take(sets.length)], substats });
+              }
+            }
+            const weaponPosition = take(TEAM_CODE_WEAPONS);  // 0 = no weapon
+            const unitId = take(TEAM_CODE_UNITS) || null;
+            const weaponId = weaponPosition === 0 ? null : unitCache[unitId]?.weapons[weaponPosition - 1]?.id;
+            slots.push({ slotIndex, unitId, weaponId, slotCores });
+          }
+
+          // Only touch the team once the whole code is known to be valid
+          if(number !== 0n || slots.some(slot => (slot.unitId !== null && !unitCache[slot.unitId]) || slot.weaponId === undefined)) {
+            importFailed.value = true;
+            return;
+          }
+          for(const { slotIndex, unitId, weaponId, slotCores } of slots) {
+            teamUnits[slotIndex] = unitId;
+            teamWeapons[slotIndex] = weaponId;
+            for(const { core, set, substats } of slotCores) Object.assign(core, { set, substats });
+          }
+          importCode.value = null;
+        }
+
+        const imageOverlayOpen = ref(false)
+
+        // Downloads the first element matching the selector as <fileName>.png, at twice the size on screen
+        async function saveImage(selector, fileName) {
+          const canvas = await html2canvas(document.querySelector(selector), {
+            scale: 2,
+            backgroundColor: getComputedStyle(document.body).backgroundColor
+          });
+          const link = document.createElement('a');
+          link.href = canvas.toDataURL('image/png');
+          link.download = fileName + '.png';
+          link.click();
+        }
+
+        window.addEventListener('keydown', (event) => {
+          if(event.key === 'Escape') {
+            closeSelector();
+            closeWeaponSelector();
+            closeCoreSelector();
+            teamCode.value = null;
+            importCode.value = null;
+            imageOverlayOpen.value = false;
+          }
+        })
+
+        dataLoaded.then(() => {
+          const ids = Object.values(unitCache)
+            .filter(unit => unit.bookIndex !== 0)
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map(unit => unit.id);
+          allUnitIds.splice(0, allUnitIds.length, ...ids);
+        })
+
+        return { teamUnits, activeSlot, allUnitIds, unitCache, ROLE_LOOKUP, TYPE_LOOKUP, TRAIT_LOOKUP, handleImgError, openSelector, closeSelector, assignUnit, teamWeapons, activeWeaponSlot, openWeaponSelector, closeWeaponSelector, assignWeapon, CORE_SETS, CORE_SUBSTATS, cores, activeCore, coreLevelSum, openCoreSelector, closeCoreSelector, teamCode, exportTeam, importCode, importFailed, importTeam, imageOverlayOpen, saveImage }
+      }
     }
 
     // ==== Root app: navigation ====
