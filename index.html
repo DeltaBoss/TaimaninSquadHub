@@ -1518,9 +1518,34 @@
     // Started once at page load; every page waits on this promise instead of calling loadData() itself
     const dataLoaded = loadData()
 
+    // Possible endings of unit image names, in the order they are tried
+    const suffixOrder = ['', '_4', '_3', '_2', '_1', '_0'];
+
+    // Finds a unit's portrait suffix by loading the image off-screen; ends on the last suffix if no file exists.
+    // Keeps its own position instead of using handleImgError, so a portrait shown at the same time can't interfere
+    async function findPortraitSuffix(unit) {
+      for(const suffix of suffixOrder) {
+        const loaded = await new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => resolve(true);
+          img.onerror = () => resolve(false);
+          img.src = `img/portraits/${unit.img}${suffix}.png`;
+        });
+        unit.portraitSuffix = suffix;
+        if(loaded) return;
+      }
+    }
+
+    // Checks the portraits of all units, 8 at a time
+    async function findAllPortraitSuffixes() {
+      const queue = Object.values(unitCache);
+      await Promise.all(Array.from({ length: 8 }, async () => {
+        while(queue.length > 0) await findPortraitSuffix(queue.pop());
+      }));
+    }
+
     // Image fallback: tries the next suffix on each failed load, remembers it in unitCache, ends on fallback.png
     function handleImgError(event, unitObj, isIcon) {
-      const suffixOrder = ['', '_4', '_3', '_2', '_1', '_0'];
       const cachedUnit = unitCache[unitObj.id];
       const currentSuffix = (isIcon ? unitObj.iconSuffix : unitObj.portraitSuffix) ?? suffixOrder[0];
       const nextIndex = suffixOrder.indexOf(currentSuffix) + 1;
@@ -1751,7 +1776,12 @@
           }
         }
 
-        function exportUnitCache() {
+        async function exportUnitCache() {
+          await dataLoaded;
+          loadingStatus.value = "Checking portraits..."
+          await findAllPortraitSuffixes();
+          loadingStatus.value = "Finished loading."
+
           const json = JSON.stringify(unitCache, null, 2)
           const blob = new Blob([json], { type: 'application/json' })
           const url = URL.createObjectURL(blob)
