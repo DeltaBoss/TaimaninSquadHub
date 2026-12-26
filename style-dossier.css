@@ -180,7 +180,7 @@ button, input { font: inherit; color: inherit; }
 
 /* ---------- Unit grid ---------- */
 
-#selectorField {
+.selectorField {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   grid-auto-rows: max-content;
@@ -397,6 +397,77 @@ button, input { font: inherit; color: inherit; }
 /* Import / export / image buttons below the slots */
 .teamActions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
+/* Unit selection overlay: dimmed full-screen backdrop with a centred panel */
+.overlayBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(26, 34, 56, 0.55);
+}
+.overlayPanel {
+  display: grid;
+  gap: 0.75rem;
+  width: min(100%, 1100px);
+  padding: 1rem;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(26, 34, 56, 0.35);
+}
+.overlayHeader { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.overlayTitle { font-size: 1.1rem; font-weight: 700; }
+.overlayPanel .selectorField { height: min(70vh, 640px); }  /* taller than the codex grid */
+
+/* Export, import and image overlays; one click selects the whole exported code */
+.codePanel { width: min(100%, 560px); }
+.teamCode { margin: 0; font-family: monospace; overflow-wrap: anywhere; user-select: all; }
+.importField { box-sizing: border-box; width: 100%; padding: 0.5rem; border: 1px solid var(--rule); border-radius: 4px; font-family: monospace; font-size: 1rem; resize: vertical; }
+.importError { margin: 0; color: var(--seal); }
+.importSubmit { justify-self: end; }
+
+/* Weapon overlay: one row per weapon, image | name | stat bonus */
+.weaponPanel { width: min(100%, 560px); max-height: 100%; overflow-y: auto; }
+.weaponRow { display: flex; align-items: center; gap: 1rem; padding: 0.5rem; border-radius: 4px; cursor: pointer; }
+.weaponRow:hover { background: var(--paper); }
+.weaponRow.unitSelected { background: var(--seal-tint); }
+.weaponBonus { margin-left: auto; font-weight: 600; white-space: nowrap; }
+
+/* Core overlay: sets on the left, substats on the right; stacked when there is no room */
+.corePanel { width: min(100%, 980px); max-height: 100%; overflow-y: auto; }
+.coreEditor { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.coreEditorLabel { margin: 0 0 0.5rem; font-weight: 600; }
+.coreSets { flex: 0 1 460px; min-width: 0; }
+.coreSetGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; }
+/* The ratio only applies to the empty "None" box; images keep their own */
+.coreSetImg { display: block; width: 100%; max-width: 72px; aspect-ratio: auto 1; margin: 0 auto; }
+
+/* number | dropdown | + | level | - | range */
+.substatRow {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 9rem) 2rem 2rem 2rem auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.substatRow .btn { padding: 0.2rem 0; }
+.substatRow .btn:disabled { background: var(--sheet); color: var(--ink); opacity: 0.35; cursor: default; }
+.substatSelect {
+  width: 100%;
+  padding: 0.3rem 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.substatLevel { text-align: center; font-variant-numeric: tabular-nums; }
+.substatSum { grid-column: 4; font-weight: 700; }  /* directly below the levels */
+.substatRange { color: var(--muted); white-space: nowrap; }
+
 .teamSlots {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
@@ -406,14 +477,45 @@ button, input { font: inherit; color: inherit; }
 .teamSlot {
   display: grid;
   align-content: start;
-  gap: 0.75rem;
   padding: 0.75rem;
   background: var(--sheet);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
 }
+/* Always two lines tall (2 x line-height 1.2, plus top padding and border), so the cores below never move */
+.teamSlot .unitName { min-height: calc(2.4em + 0.6rem + 1px); padding-bottom: 0; }
 
-.teamPortrait { aspect-ratio: 1; overflow: hidden; background: var(--paper); border-radius: 4px; }
+/* Icon column on the left, portrait on the right */
+.teamUnitTop { display: flex; justify-content: space-between; gap: 0.3rem; }
+
+/* Role / type / trait icons, aura below them, weapon at the bottom */
+.teamUnitSide {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 48px;
+}
+.teamAura { width: 48px; height: 48px; }
+/* Same font size as .coreStats; margin-top pushes text and weapon to the bottom of the column.
+   line-height 1 so the column with an aura still fits the portrait's 256px */
+.teamWeaponText { margin-top: auto; font-size: 0.75rem; line-height: 1; white-space: nowrap; }
+/* Same size as .weapImg */
+.teamWeaponSlot {
+  width: 40px;
+  height: 80px;
+  object-fit: contain;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.teamWeaponSlot:hover { outline: 2px solid var(--seal); }
+
+/* 256px, shrinks only if the slot is too narrow for it next to the icon column */
+.teamPortrait { flex: 0 1 256px; align-self: flex-start; min-width: 0; aspect-ratio: 1; overflow: hidden; background: var(--paper); border-radius: 4px; cursor: pointer; }
+.teamPortrait:hover { outline: 2px solid var(--seal); outline-offset: -2px; }
 .teamPortraitImg { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 .coreGrid { display: grid; gap: 0.5rem; }
@@ -431,25 +533,23 @@ button, input { font: inherit; color: inherit; }
   padding: 0;
   list-style: none;
   font-size: 0.75rem;
+  font-stretch: 75%;  /* narrower letters, so "CRATE ++++" fits next to the cores */
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
 }
-.coreStats li { display: flex; gap: 0.4rem; white-space: nowrap; }
+.coreStats li { display: flex; gap: 0.25rem; white-space: nowrap; }
 .coreStatsAlpha li { justify-content: flex-end; }
 .coreStatPips { color: var(--muted); }
 
-/* Core image with its sub-core slot pinned to the bottom-left corner */
-.coreSlot { position: relative; width: 80px; height: 80px; }
+/* Core image; once a set is chosen, a half-transparent white layer with the set image covers it */
+.coreSlot { position: relative; width: 80px; height: 80px; border-radius: 4px; cursor: pointer; }
+.coreSlot:hover { outline: 2px solid var(--seal); }
 .coreImg { display: block; width: 100%; height: 100%; }
 .coreSubSlot {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 40%;
-  height: 40%;
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
+  inset: 0;
+  background: rgb(255 255 255 / 0.5);
+  border-radius: 4px;
 }
 
 /* ---------- Footer ---------- */
