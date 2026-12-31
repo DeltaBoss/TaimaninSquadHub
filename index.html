@@ -15,11 +15,12 @@
 <body>
   <div id="app">
     <header class="siteHeader">
-      <h1 class="siteTitle">TaimaninSquadHub (beta) 
+      <h1 class="siteTitle">TaimaninSquadHub 
       <img :src="'img/emoticons/Emoticon_'+Math.floor(Math.random() * (30 - 1) + 1)+'.png'" alt="random emoticon" class="titleImg" />
       <img :src="'img/emoticons/Emoticon_'+Math.floor(Math.random() * (30 - 1) + 1)+'.png'" alt="random emoticon" class="titleImg" />
       <img :src="'img/emoticons/Emoticon_'+Math.floor(Math.random() * (30 - 1) + 1)+'.png'" alt="random emoticon" class="titleImg" />
       </h1>
+      <small class="siteNews">Codex now with advanced filters</small>
       <nav class="mainNav">
         <ul>
           <li v-for="(p, key) in pages" :key="key"><a :href="'#' + key" :class="{ active: page === key }">{{ p.label }}</a></li>
@@ -78,8 +79,22 @@
         </div>
       </div>
       <div class="advancedFilters">
-        <p>Advanced Filters</p>
-        <button class="btn" aria-label="Add advanced filter">+</button>
+        <div class="advancedFilterLine">
+          <p>Advanced Filters</p>
+          <button class="btn" @click="advancedFilters.push({ category: '', choices: [] })" aria-label="Add advanced filter">+</button>
+        </div>
+        <!-- One line per filter: remove button, category, then the category's own dropdowns -->
+        <div v-for="(line, lineIndex) in advancedFilters" :key="lineIndex" class="advancedFilterLine">
+          <button class="btn" @click="advancedFilters.splice(lineIndex, 1); applyFilters()" aria-label="Remove filter">-</button>
+          <select v-model="line.category" @change="resetFilterChoices(line, 0)" aria-label="Filter category">
+            <option value="">Select filter</option>
+            <option v-for="(filter, category) in ADVANCED_FILTERS" :key="category" :value="category">{{ category }}</option>
+          </select>
+          <select v-for="(field, fieldIndex) in ADVANCED_FILTERS[line.category]?.fields" :key="line.category + field.key" v-model="line.choices[fieldIndex]" @change="resetFilterChoices(line, fieldIndex + 1)" :aria-label="field.label">
+            <option value="">{{ field.label }}: any</option>
+            <option v-for="value in filterOptions(line, fieldIndex)" :key="value" :value="value">{{ SKILL_LOOKUP[value] ?? value }}</option>
+          </select>
+        </div>
       </div>
       <unit-selector :units="displayedUnits" :selected-id="selectedUnit.id" @select="selectNewUnit"></unit-selector>
       <div class="unitDetail" :class="'rarity-' + selectedUnit.rarity">
@@ -448,12 +463,14 @@
       "RelationGaugeRate":"Bond Gauge Charge",
       "Destruction": "Power",
       "AllUnit": "all",
+      "Class_ATK": "Offense",
       "QUEST_ALL": "all",
       "QUEST_TACTICS_ANALYSIS": "tactical training",
       "QUEST_CAMPAIGN": "main story",
       "QUEST_DUNGEON": "extermination",
       "QUEST_ARENA_ALL": "arena and tower",
       "QUEST_DISPOSITION":"special ops",
+      "QUEST_TACTICS_BOSSINVADE": "tactical training and boss invasion",
       "[D:10]": "+10% Damage",
       "[P:10]": "+10% Chance",
       "[B:10]": "+10% Buff/Debuff",
@@ -578,7 +595,7 @@
       "eBOFunc_AddBuff/OverCharge": "Overclock buff",
       "eBOFunc_AddBuff/Shield": "Shield buff",
       "eBOFunc_AddBuff/ShieldDef": "Grant shield based on unit's defense",
-      "eBOFunc_AddBuff/ShieldHp": "Lifesteal",
+      "eBOFunc_AddBuff/ShieldHp": "Grant shield based on unit's max health",
       "eBOFunc_AddBuff/SpdUp": "Speed buff",
       "eBOFunc_AddBuff/Stealth": "Stealth buff",
       "eBOFunc_AddBuff/Strengthen": "Power up buff",
@@ -1577,6 +1594,62 @@
     }
 
     // ==== Page: Unit Codex ====
+    // All skill effects of a unit, weapon skills included, with simplified targets for filtering
+    function effectsOf(unit) {
+      return [...unit.skills, ...unit.weapons.map(weapon => weapon.skill)].flatMap(skill => {
+        // "Target hit" and "Target(s) hit/affected" mean whatever the skill's own attack targets.
+        // Without an attack, "Target(s) hit/affected" means the target of the effect before it
+        const isHitTarget = (target) => target.startsWith("Target");
+        const attack = skill.effectObjects.find(({ effect, target }) => effect === "Damage" && target !== "NONE" && !isHitTarget(target));
+        return skill.effectObjects.map(({ effect, target }, i) => {
+          if(isHitTarget(target)) {
+            const previous = target === "Target(s) hit/affected" ? skill.effectObjects.slice(0, i).findLast(({ target }) => target !== "NONE" && target !== "This unit" && !isHitTarget(target)) : undefined;
+            target = (attack ?? previous)?.target ?? "Target hit";
+          }
+          // "1 random enemy", "1 ally with the lowest hp", "Ally with the highest attack", ... => "1 enemy", "1 ally"
+          return { effect, target: target.replace(/^Ally /, "1 ally ").replace(/^(\d) (?:random )?(enemy|enemies|ally|allies).*/, "$1 $2") };
+        });
+      });
+    }
+
+    // Advanced filter category for all skill effects whose EFFECT_LOOKUP key starts with one of the prefixes
+    function effectFilter(label, ...prefixes) {
+      const effects = new Set(Object.keys(EFFECT_LOOKUP).filter(key => prefixes.some(prefix => key.startsWith(prefix))).map(key => lookup(EFFECT_LOOKUP, key)));
+      return {
+        entries: (unit) => effectsOf(unit).filter(({ effect }) => effects.has(effect)),
+        fields: [
+          { key: 'effect', label },
+          { key: 'target', label: 'Target' }
+        ]
+      };
+    }
+
+    // Advanced filters: entries returns everything a unit has in the category, fields are its dropdowns in order.
+    // An entry with a field's "all" value fits every choice of that field
+    const ADVANCED_FILTERS = {
+      Aura: {
+        entries: (unit) => unit.aura.value === 0 ? [] : [unit.aura],
+        fields: [
+          { key: 'stat', label: 'Stat' },
+          { key: 'allyTarget', label: 'Unit type', all: 'AllUnit' },
+          { key: 'location', label: 'Game mode', all: 'QUEST_ALL' }
+        ]
+      },
+      "Buff": effectFilter('Buff', "eBOFunc_AddBuff"),
+      "Buff Removal": effectFilter('Removal', "eBOFunc_BuffClear", "eBOFunc_BuffSnatch"),
+      "Debuff": effectFilter('Debuff', "eBOFunc_AddDeBuff"),
+      "Debuff Removal": effectFilter('Removal', "eBOFunc_DeBuffClear"),
+      "Turn Gauge": effectFilter('Effect', "eBOFunc_TurnGauge"),
+      "Extra Turn": { ...effectFilter('Effect', "eBOFunc_AddTurn"), fields: [] }
+    }
+
+    // Entries of a unit that fit the first "depth" choices of a filter line (default: all choices)
+    function matchingEntries(line, unit, depth) {
+      const { entries, fields } = ADVANCED_FILTERS[line.category];
+      return entries(unit).filter(entry => fields.slice(0, depth).every(({ key, all }, i) =>
+        line.choices[i] === '' || entry[key] === line.choices[i] || entry[key] === all));
+    }
+
     const UnitCodex = {
       template: '#unit-codex-tpl',
       components: { UnitSelector },
@@ -1648,7 +1721,26 @@
           sunFilter: (unit) => unit.trait == 7
         };
 
-        const advancedFilters = [];
+        // One { category, choices } per filter line; '' = nothing chosen, which fits everything
+        const advancedFilters = reactive([])
+
+        // Values a dropdown offers: those that still occur with the choices before it
+        function filterOptions(line, fieldIndex) {
+          const { key } = ADVANCED_FILTERS[line.category].fields[fieldIndex];
+          const values = new Set(Object.values(unitCache)
+            .filter(unit => showUnreleased.value || unit.bookIndex !== 0)
+            .flatMap(unit => matchingEntries(line, unit, fieldIndex))
+            .map(entry => entry[key]));
+          // Keep the current choice listed, even if only unreleased units have it and they were just hidden
+          if(line.choices[fieldIndex] !== '') values.add(line.choices[fieldIndex]);
+          return [...values].sort((a, b) => (SKILL_LOOKUP[a] ?? a).localeCompare(SKILL_LOOKUP[b] ?? b));
+        }
+
+        // Clears the choices from the given dropdown on, as their options depend on the ones before
+        function resetFilterChoices(line, fromIndex) {
+          line.choices = (ADVANCED_FILTERS[line.category]?.fields ?? []).map((_, i) => i < fromIndex ? line.choices[i] : '');
+          applyFilters();
+        }
 
         function noSimpleFilterActive() {
           return Object.values(simpleFilterStates.value).every(v => v === true);
@@ -1673,7 +1765,7 @@
         function applyFilters() {
           let newDisplay = [];
           
-          if(!noSimpleFilterActive() || advancedFilters.length !== 0) {
+          if(!noSimpleFilterActive()) {
             for(const unit of Object.values(unitCache)) {
               let reject = false;
               if(!noRarityFilterActive()) {
@@ -1729,6 +1821,8 @@
           if(!showUnreleased.value) {
             newDisplay = newDisplay.filter(id => unitCache[id].bookIndex !== 0);
           }
+          // A unit has to fit every line; lines without a category are ignored
+          newDisplay = newDisplay.filter(id => advancedFilters.every(line => line.category === '' || matchingEntries(line, unitCache[id]).length > 0));
           const query = searchQuery.value.trim().toLowerCase();
           if(query) {
             newDisplay = newDisplay.filter(id => searchIndex.get(id).includes(query));
@@ -1807,7 +1901,7 @@
           toggleDisplayOrder()
         })
 
-        return { sortingIsAZ, showUnreleased, toggleUnreleased, searchQuery, onSearchInput, shownDescriptions, toggleDescription,simpleFilterStates, toggleSimpleFilter, toggleDisplayOrder, typeLookup, roleLookup, traitLookup, rarityLookup,  SKILL_LOOKUP, selectedUnit, displayedUnits, loadingStatus, unitCache, handlePortraitError, selectNewUnit, exportUnitCache }
+        return { sortingIsAZ, showUnreleased, toggleUnreleased, searchQuery, onSearchInput, shownDescriptions, toggleDescription,simpleFilterStates, toggleSimpleFilter, ADVANCED_FILTERS, advancedFilters, filterOptions, resetFilterChoices, applyFilters, toggleDisplayOrder, typeLookup, roleLookup, traitLookup, rarityLookup,  SKILL_LOOKUP, selectedUnit, displayedUnits, loadingStatus, unitCache, handlePortraitError, selectNewUnit, exportUnitCache }
       }
     }
 
