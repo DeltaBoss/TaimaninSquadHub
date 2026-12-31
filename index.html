@@ -78,7 +78,8 @@
         </div>
       </div>
       <div class="advancedFilters">
-        <p>Advanced Filters (coming soon)</p>
+        <p>Advanced Filters</p>
+        <button class="btn" aria-label="Add advanced filter">+</button>
       </div>
       <unit-selector :units="displayedUnits" :selected-id="selectedUnit.id" @select="selectNewUnit"></unit-selector>
       <div class="unitDetail" :class="'rarity-' + selectedUnit.rarity">
