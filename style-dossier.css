@@ -64,6 +64,9 @@ button, input { font: inherit; color: inherit; }
 
 .titleImg { height: 1.3em; width: auto; }
 
+/* The auto margin keeps the text next to the title and the navigation on the right */
+.siteNews { margin: 0 auto 1rem 0; color: var(--muted); font-size: 0.8rem; }
+
 .mainNav ul {
   display: flex;
   flex-wrap: wrap;
@@ -176,6 +179,9 @@ button, input { font: inherit; color: inherit; }
 
 .simpleFilterButtonImage { height: 32px; width: auto; }
 
+.advancedFilters { display: grid; gap: 0.5rem; }
+.advancedFilterLine { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.advancedFilterLine select { max-width: 100%; }
 .advancedFilters p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- Unit grid ---------- */
@@ -455,8 +461,9 @@ button, input { font: inherit; color: inherit; }
 }
 .substatRow .btn { padding: 0.2rem 0; }
 .substatRow .btn:disabled { background: var(--sheet); color: var(--ink); opacity: 0.35; cursor: default; }
-.substatSelect {
-  width: 100%;
+.substatSelect { width: 100%; }
+.substatSelect,
+.advancedFilterLine select {
   padding: 0.3rem 0.4rem;
   font: inherit;
   color: inherit;
